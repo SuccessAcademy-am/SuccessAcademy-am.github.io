@@ -3,820 +3,659 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
-<meta name="description" content="Սովորիր Shopify և E-commerce մասնագիտությունը Success Academy-ում և պատրաստվիր ֆրիլանս աշխատանքի միջազգային և տեղական շուկաներում։">
-<title>Success Academy — Սովորիր մասնագիտություն, սկսիր կարիերադ</title>
+<meta name="theme-color" content="#0b0f0d">
+<meta name="description" content="Success Academy — Դարձիր E-commerce և Shopify մասնագետ։ 3 հարթակ (Shopify, Nexus AI, Young IT Talent), ԿԳՄՍՆ լիցենզիա, մինչև 100,000 ֏ եկամտահարկի վերադարձ։">
+<title>Success Academy — E-commerce & Shopify Ճարտարապետության Ակադեմիա</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#f7f5ef;--ink:#191b19;--muted:#686d66;--line:#e4e2d9;--green:#c8f169;--green2:#a9d94c;--card:#fffefa;--dark:#20251f;--font:"Noto Sans Armenian",Manrope,sans-serif}
+:root{
+  --bg:#0b0f0d;
+  --surface:#121815;
+  --surface-2:#18211c;
+  --ink:#f4f7f2;
+  --muted:#9aa59d;
+  --line:rgba(255,255,255,.09);
+  --lime:#c8f169;
+  --lime-2:#a6dc3b;
+  --glow:rgba(200,241,105,.22);
+  --font:"Noto Sans Armenian",Manrope,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  line-height:1.65;
+  overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1160px,calc(100% - 44px));margin:auto}
-.nav{height:76px;position:sticky;top:0;z-index:20;background:#f7f5efeF;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
-.navin{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{font:800 19px Manrope,sans-serif;letter-spacing:-1px}
-.brand span{color:#829b48}
-.brand small{display:block;font:700 9px Manrope,sans-serif;letter-spacing:3px;color:#858a80}
-.links{display:flex;gap:25px;align-items:center;font-size:12px;font-weight:700}
-.links a:hover{opacity:.6}
-.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--green);padding:13px 21px;border-radius:5px;font-size:12px;font-weight:800;transition:.2s}
-.pill:hover{background:var(--green2);transform:translateY(-2px)}
-.menu{display:none;background:none;border:0;font-size:25px}
-.hero{padding:76px 0 78px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:50px;align-items:center}
-.kicker{font:800 10px Manrope,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#748b42;display:flex;align-items:center;gap:10px}
-.kicker:before{content:"";width:25px;height:2px;background:var(--green2)}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(43px,6vw,76px);line-height:1.08;letter-spacing:-3.5px;margin:22px 0 22px;max-width:690px}
-h1 em{font-style:normal;color:#78933d}
-.hero p{font-size:16px;color:var(--muted);max-width:590px;line-height:1.85}
-.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:28px 0 18px}
-.darkbtn{background:var(--dark);color:white;padding:15px 22px;border-radius:5px;font-size:12px;font-weight:800;display:inline-flex;gap:12px;align-items:center}
-.textlink{font-size:12px;font-weight:800;border-bottom:1px solid #aab19f;padding:8px 0}
-.micro{font-size:11px!important;color:#8a8e85!important}
-.hero-visual{min-height:470px;position:relative;background:#e9eddf;border-radius:8px;overflow:hidden;padding:28px;display:flex;align-items:flex-end}
-.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#7e92551a 1px,transparent 1px),linear-gradient(90deg,#7e92551a 1px,transparent 1px);background-size:34px 34px}
-.browser{position:absolute;top:56px;left:9%;width:82%;height:285px;background:#fff;border-radius:8px;box-shadow:0 25px 65px #29331e22;transform:rotate(-4deg);overflow:hidden}
-.browserbar{height:30px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 12px;gap:5px}
-.browserbar i{width:6px;height:6px;border-radius:50%;background:#d6d9d1}
-.mockshop{padding:22px 25px}
-.mocktop{display:flex;justify-content:space-between;font:800 8px Manrope;letter-spacing:1px}
-.mockhero{margin-top:22px;background:#f2f4ed;height:175px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:15px}
-.mockhero b{font:800 24px Manrope;line-height:1.05;letter-spacing:-1px}
-.mockproduct{height:125px;width:95px;background:linear-gradient(145deg,#d8dfce,#9fae8d);border-radius:48% 48% 8px 8px;justify-self:center}
-.visual-label{position:relative;background:var(--dark);color:white;padding:17px 20px;border-radius:5px;max-width:240px;box-shadow:0 15px 35px #20251f25}
-.visual-label small{font:700 9px Manrope;letter-spacing:1.5px;color:var(--green)}
-.visual-label strong{display:block;font-size:17px;margin-top:4px}
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
-.trustin{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.trustitem{display:flex;gap:10px;align-items:center;font-size:11px;font-weight:800}
-.check{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;font:800 13px Manrope}
-.section{padding:92px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
-.over{font:800 10px Manrope;letter-spacing:2px;color:#81974e;text-transform:uppercase}
-.head h2,.center h2{font-size:clamp(32px,4.5vw,54px);line-height:1.13;letter-spacing:-2px;margin:12px 0 0;max-width:680px}
-.head>p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.step{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:7px;min-height:215px;position:relative}
-.num{font:800 11px Manrope;color:#8da34f;letter-spacing:1px}
-.step h3{font-size:19px;line-height:1.35;margin:24px 0 10px}
-.step p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
-.step:not(:last-child):after{content:"→";position:absolute;right:-15px;top:44%;z-index:2;background:var(--green);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px Manrope}
-.profession{background:var(--dark);color:white}
-.profession .over{color:var(--green)}
-.profession .head>p{color:#b5bcb0}
-.profession .head h2{color:white}
-.profgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.profcard{padding:28px;background:#2b3129;border:1px solid #41483e;border-radius:7px}
-.profcard .tag{font:800 9px Manrope;letter-spacing:1.7px;color:var(--green)}
-.profcard h3{font-size:23px;margin:19px 0 12px}
-.profcard p{font-size:13px;color:#c3c9be;line-height:1.85;margin:0}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.fact{font-size:10px;color:#e1e5dc;border:1px solid #56604f;padding:8px 11px;border-radius:3px}
-.whygrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}
-.whygrid h2{font-size:clamp(34px,4vw,52px);line-height:1.15;letter-spacing:-2px;margin:12px 0}
-.whygrid .intro{color:var(--muted);font-size:13px;line-height:1.9}
-.benefits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.benefit{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:6px}
-.benefit b{display:block;font-size:14px;margin-bottom:7px}
-.benefit p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
-.icon{width:27px;height:27px;background:#edf3df;border-radius:5px;display:grid;place-items:center;margin-bottom:14px;color:#657d35;font:800 13px Manrope}
-.learning{background:#f0f1e9}
-.learning-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:42px;align-items:start}
-.learning-intro{color:var(--muted);font-size:13px;line-height:1.9;margin-top:17px}
-.learning-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.learning-card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:23px}
-.learning-card .lno{font:800 10px Manrope;letter-spacing:1.5px;color:#81974e}
-.learning-card h3{font-size:17px;line-height:1.4;margin:15px 0 8px}
-.learning-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-.learning-note{grid-column:1/-1;background:var(--dark);color:white;border-radius:7px;padding:22px 24px;font-size:12px;line-height:1.85}
-.learning-note b{color:var(--green)}
-.platforms{background:#eef0e8}
-.platformgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.platform{background:var(--card);padding:25px;border-radius:7px;border:1px solid #e0e4d8;min-height:235px;display:flex;flex-direction:column}
-.platform .pnum{font:800 10px Manrope;color:#81974e;letter-spacing:1.5px}
-.platform h3{font:800 21px Manrope;margin:24px 0 12px;letter-spacing:-.7px}
-.platform p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
-.platform small{margin-top:auto;padding-top:20px;font-size:10px;font-weight:800;color:#758b43}
-.pricing{background:#fffefa}
-.pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;align-items:stretch}
-.pricecard{border:1px solid var(--line);padding:25px;border-radius:7px;display:flex;flex-direction:column;min-height:365px}
-.pricecard.featured{background:var(--dark);color:white;border-color:var(--dark);transform:translateY(-8px)}
-.pricecard .tier{font:800 10px Manrope;letter-spacing:1.7px;color:#81974e}
-.featured .tier{color:var(--green)}
-.price{font:800 35px Manrope;letter-spacing:-1.5px;margin:18px 0 5px}
-.price small{font:600 11px var(--font);letter-spacing:0;color:var(--muted)}
-.featured .price small{color:#bdc4b8}
-.pricecard>p{font-size:11px;color:var(--muted);min-height:36px}
-.featured>p{color:#c4c9bf}
-.includes{list-style:none;padding:18px 0 0;margin:10px 0 24px;border-top:1px solid var(--line)}
-.featured .includes{border-color:#41483e}
-.includes li{font-size:11px;margin:10px 0;color:var(--muted);display:flex;gap:8px}
-.featured .includes li{color:#d4d9d0}
-.includes li:before{content:"✓";color:#81974e;font-weight:800}
-.pricecard .pill{margin-top:auto;text-align:center}
-.featured .pill{background:var(--green);color:#1c2119}
-.results{background:#e9eddf}
-.resultbox{background:var(--card);border:1px solid #dce2d2;border-radius:7px;padding:30px;display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
-.resultbox h3{font-size:27px;line-height:1.25;margin:0}
-.resultbox p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
-.resultchips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.resultchips span{font-size:10px;font-weight:800;padding:8px 11px;background:#eff3e8;border-radius:3px}
-.officialgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.officialcard{border:1px solid var(--line);padding:24px;border-radius:7px;background:var(--card)}
-.officialcard h3{font-size:17px;margin:13px 0 8px}
-.officialcard p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-.officialcard .over{font-size:9px}
-.faq{border-top:1px solid var(--line)}
-.faqrow{border-bottom:1px solid var(--line)}
-.faqbtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;padding:20px 0;font-weight:800;font-size:13px;cursor:pointer}
-.faqanswer{display:none;color:var(--muted);font-size:12px;line-height:1.8;max-width:760px;padding:0 0 20px}
-.faqrow.open .faqanswer{display:block}
-.faqbtn span{font:500 22px Manrope}
-.final{background:var(--green);padding:65px 0}
-.finalin{display:flex;justify-content:space-between;align-items:center;gap:25px}
-.final h2{font-size:clamp(30px,4vw,47px);letter-spacing:-2px;line-height:1.15;margin:0;max-width:690px}
-.final .darkbtn{background:var(--dark)}
-footer{padding:28px 0;background:var(--dark);color:white}
-.footin{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px;color:#b8beb3}
-.footbrand{font:800 15px Manrope;color:white}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
 
-@media(max-width:850px){
-.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:20px 24px 25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}
-.links.show{display:flex}
-.menu{display:block}
-.hero-grid{grid-template-columns:1fr;gap:30px}
-.hero{padding-top:55px}
-.hero-visual{min-height:390px}
-.head{display:block}
-.head>p{margin-top:15px}
-.whygrid{grid-template-columns:1fr;gap:28px}
-.learning-grid{grid-template-columns:1fr;gap:25px}
-.resultbox{grid-template-columns:1fr}
-.steps,.platformgrid,.pricegrid{grid-template-columns:1fr 1fr}
-.step:not(:last-child):after{display:none}
-.pricecard.featured{transform:none}
+/* Ambient Studio Backdrop */
+.bg-mesh{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 80% -5%, rgba(200,241,105,.16), transparent 60%),
+    radial-gradient(700px 480px at 10% 35%, rgba(62,130,92,.16), transparent 60%),
+    linear-gradient(180deg,#0b0f0d 0%,#0d1310 55%,#090c0a 100%);
 }
-@media(max-width:560px){
-.container{width:min(100% - 32px,1160px)}
-.nav{height:66px}
-.links{top:66px}
-.hero{padding:45px 0 55px}
-h1{font-size:43px;letter-spacing:-2.4px}
-.hero p{font-size:14px}
-.hero-visual{min-height:335px;padding:17px}
-.browser{top:40px;height:250px}
-.mockhero{height:150px}
-.mockhero b{font-size:19px}
-.mockproduct{height:105px;width:78px}
-.section{padding:65px 0}
-.steps,.profgrid,.platformgrid,.pricegrid,.benefits,.officialgrid,.learning-cards{grid-template-columns:1fr}
-.learning-note{grid-column:auto}
-.step{min-height:auto}
-.profcard{padding:22px}
-.pricecard{min-height:0}
-.resultbox{padding:22px}
-.finalin{display:block}
-.final .darkbtn{margin-top:22px}
-.footin{display:block}
-.footbrand{margin-bottom:8px}
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 25%, #000 20%, transparent 78%);
 }
 
-/* Hero visual: freelance job search, not an online-store mockup */
-.freelance-visual{background:#e9eddf}
-.freelance-window{position:absolute;top:48px;left:6%;width:88%;min-height:315px;background:#fff;border-radius:8px;box-shadow:0 25px 65px #29331e22;overflow:hidden;transform:rotate(-2deg)}
-.freelance-top{height:39px;border-bottom:1px solid #edf0e9;display:flex;align-items:center;gap:12px;padding:0 15px;font:800 8px Manrope;letter-spacing:1.2px;color:#7a8175}
-.window-dots{display:flex;gap:4px}
-.window-dots i{width:6px;height:6px;border-radius:50%;background:#d6d9d1}
-.freelance-top b{margin-left:auto;color:#536a35;font-size:8px}
-.freelance-content{display:grid;grid-template-columns:112px 1fr;min-height:275px}
-.freelance-side{padding:18px 10px;border-right:1px solid #edf0e9;display:flex;flex-direction:column;gap:14px;font:600 8px Manrope;color:#9a9f95}
-.freelance-side strong{font-size:10px;color:#293126;margin-bottom:3px}
-.freelance-side .active{color:#58752d;background:#eff5e4;padding:7px;border-radius:3px}
-.freelance-main{padding:17px 15px}
-.freelance-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px;gap:8px}
-.freelance-heading small,.floating-note small{display:block;font:800 7px Manrope;letter-spacing:1.2px;color:#8a9c69;margin-bottom:4px}
-.freelance-heading b{font:800 14px Manrope;letter-spacing:-.5px;color:#242a21}
-.search-pill{background:#f4f6f0;border:1px solid #e8ece1;border-radius:4px;padding:7px 9px;font:600 8px Manrope;color:#66715d;white-space:nowrap}
-.job-card{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-top:1px solid #edf0e9}
-.job-icon{width:25px;height:25px;flex:0 0 25px;border-radius:5px;background:#eaf2dc;color:#66833a;display:grid;place-items:center;font:800 12px Manrope}
-.job-icon.pale{background:#f0eee5;color:#9a8d68}
-.job-info{min-width:0;flex:1}
-.job-info b{display:block;font:800 9px Manrope;color:#30372d}
-.job-info small{display:block;font:500 7px Manrope;color:#92988d;margin-top:3px}
-.job-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
-.job-tags i{font:600 6px Manrope;font-style:normal;color:#68745d;background:#f3f5ef;padding:4px 5px;border-radius:2px}
-.job-match{font:800 7px Manrope;color:#719044;white-space:nowrap}
-.proposal-row{display:flex;align-items:center;gap:8px;background:#f3f7ed;border-radius:4px;padding:8px;margin-top:2px}
-.proposal-check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#dcebc7;color:#5c7c30;font:800 10px Manrope}
-.proposal-row b{display:block;font:800 8px Manrope;color:#3c4c2e}
-.proposal-row small{display:block;font:500 7px Manrope;color:#87917b;margin-top:2px}
-.proposal-arrow{margin-left:auto;color:#6e8c3e}
-.floating-note{position:absolute;right:5%;bottom:95px;background:#fff;border-radius:5px;padding:11px 14px;display:flex;gap:9px;align-items:center;box-shadow:0 12px 32px #29331e20}
-.floating-icon{width:25px;height:25px;border-radius:4px;background:var(--green);display:grid;place-items:center;font:800 14px Manrope}
-.floating-note strong{font:800 9px Manrope;color:#30372d}
-@media(max-width:560px){
-.freelance-window{top:33px;left:3%;width:94%;min-height:285px}
-.freelance-content{grid-template-columns:85px 1fr;min-height:246px}
-.freelance-side{padding:14px 7px;gap:12px}
-.freelance-main{padding:13px 9px}
-.freelance-heading b{font-size:11px}
-.search-pill{font-size:7px;padding:6px}
-.job-info b{font-size:8px}
-.floating-note{bottom:83px;right:3%;padding:8px 10px}
+/* Marquee Strip */
+.ticker{
+  background:var(--lime);color:#0b0f0d;font-weight:800;font-size:12px;
+  overflow:hidden;border-bottom:1px solid rgba(0,0,0,.12);
 }
+.ticker-track{
+  display:flex;gap:38px;white-space:nowrap;padding:9px 0;
+  animation:marquee 24s linear infinite;
+}
+.ticker-track span{display:inline-flex;align-items:center;gap:10px}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-.class-times{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0 12px}
-.class-times>div{background:#f0f3e9;border:1px solid #e0e7d5;border-radius:5px;padding:12px}
-.class-times b{display:block;font:800 22px Manrope,sans-serif;color:#617b34}
-.class-times span{display:block;font-size:10px;font-weight:800;color:#6d7466;margin-top:2px}
-.switch-note{padding-top:10px;border-top:1px solid var(--line);font-weight:700!important;color:#59634e!important}
+/* Nav */
+.nav{
+  position:sticky;top:0;z-index:40;height:76px;
+  background:rgba(11,15,13,.78);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:800 19px Manrope,sans-serif;letter-spacing:-.8px;display:flex;flex-direction:column;line-height:1}
+.brand b span{color:var(--lime)}
+.brand small{font-size:9px;letter-spacing:3.2px;color:var(--muted);margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:600;color:#cfd7d1}
+.nav-links a:hover{color:var(--lime)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px 22px;border-radius:10px;font-weight:800;font-size:13px;border:0;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;
+}
+.btn-lime{background:var(--lime);color:#0b0f0d;box-shadow:0 0 0 0 var(--glow)}
+.btn-lime:hover{background:var(--lime-2);transform:translateY(-2px);box-shadow:0 12px 30px var(--glow)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:rgba(200,241,105,.45);transform:translateY(-2px)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:18px}
 
-/* Motion system: subtle depth, zoom and reveal effects */
-@keyframes cardFloatIn{
-from{opacity:0;transform:translateY(34px) scale(.965);filter:blur(7px)}
-to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+/* Hero */
+.hero{padding:76px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(200,241,105,.1);border:1px solid rgba(200,241,105,.32);
+  color:var(--lime);font-size:12px;font-weight:700;
 }
-@keyframes softGlow{
-0%,100%{box-shadow:0 10px 28px #26351b0a}
-50%{box-shadow:0 18px 42px #26351b1c}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.55}}
+h1{
+  font-size:clamp(38px,5.6vw,68px);line-height:1.06;letter-spacing:-2.6px;
+  margin:22px 0 18px;font-weight:800;
 }
-@keyframes drift{
-0%,100%{transform:translate3d(0,0,0)}
-50%{transform:translate3d(0,-7px,0)}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--lime),#e9ffad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.reveal-ready .learning-card,.reveal-ready .platform,.reveal-ready .pricecard,.reveal-ready .officialcard,.reveal-ready .benefit,.reveal-ready .resultbox,.reveal-ready .step,.reveal-ready .profcard{opacity:0;transform:translateY(28px) scale(.97);filter:blur(5px)}
-.reveal-ready .is-visible{animation:cardFloatIn .75s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--delay,0ms)}
-.learning-card,.platform,.pricecard,.officialcard,.benefit,.step,.profcard{transform-origin:center;transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s,border-color .35s;will-change:transform}
-.learning-card:hover,.platform:hover,.officialcard:hover,.benefit:hover,.step:hover,.profcard:hover{transform:translateY(-8px) scale(1.025);box-shadow:0 22px 48px #26351b18;border-color:#c4d59f;z-index:2}
-.pricecard:hover{transform:translateY(-9px) scale(1.025);box-shadow:0 24px 55px #26351b20;z-index:2}
-.pricecard.featured:hover{transform:translateY(-13px) scale(1.035);box-shadow:0 28px 65px #11180f35}
-.featured{animation:softGlow 5s ease-in-out infinite}
-.learning-note{position:relative;overflow:hidden;isolation:isolate;transition:transform .45s,box-shadow .45s}
-.learning-note:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-65px;top:-115px;border:1px solid #c8f16955;border-radius:50%;box-shadow:0 0 0 22px #c8f1690b,0 0 0 48px #c8f16908;transition:transform .8s}
-.learning-note:hover{transform:translateY(-5px);box-shadow:0 22px 50px #20251f25}
-.learning-note:hover:after{transform:scale(1.35) translate(-12px,12px)}
-.freelance-window{animation:windowDrift 7s ease-in-out infinite;transform-origin:center}
-@keyframes windowDrift{
-0%,100%{transform:rotate(-2deg) translateY(0) scale(1)}
-50%{transform:rotate(-.5deg) translateY(-9px) scale(1.015)}
+.hero-sub{color:#c2cbc4;font-size:16px;max-width:590px;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:590px}
+.proof-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
 }
-.floating-note{animation:drift 4.5s ease-in-out infinite}
-.pill,.darkbtn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background .25s}
-.pill:hover,.darkbtn:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 12px 25px #20251f22}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-.reveal-ready .learning-card,.reveal-ready .platform,.reveal-ready .pricecard,.reveal-ready .officialcard,.reveal-ready .benefit,.reveal-ready .resultbox,.reveal-ready .step,.reveal-ready .profcard{opacity:1;transform:none;filter:none}
-}
+.proof-box strong{display:block;font:800 20px Manrope,sans-serif;color:var(--lime)}
+.proof-box span{font-size:12px;color:var(--muted)}
 
-/* Premium learning platforms: luminous AI feature and layered motion */
-.platforms{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 8%,#d9e9b8 0%,#eef0e8 38%,#eef0e8 100%)}
-.platforms:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #9bb66b30;border-radius:50%;right:-180px;top:80px;box-shadow:0 0 0 35px #9bb66b0b,0 0 0 75px #9bb66b08;pointer-events:none}
-.platformgrid{position:relative;z-index:1;gap:16px}
-.platform{position:relative;overflow:hidden;isolation:isolate;min-height:290px;padding:27px;background:linear-gradient(145deg,#fffefa,#f7f8f2);box-shadow:0 12px 32px #27351b0b}
-.platform:after{content:"";position:absolute;z-index:-1;width:180px;height:180px;right:-95px;top:-95px;border-radius:50%;background:#c8f16930;transition:transform .7s ease}
-.platform:hover:after{transform:scale(2.3)}
-.platform.ai-platform{background:linear-gradient(145deg,#1c2420,#29392c 68%,#43583a);color:#fff;border:1px solid #718e4c;box-shadow:0 18px 48px #26351b25}
-.ai-platform:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 68%,#c8f16922 78%,transparent 88%);animation:aiSweep 12s linear infinite}
-.ai-platform:after{width:250px;height:250px;right:-85px;top:-90px;background:#c8f16920;filter:blur(4px)}
-.ai-platform .pnum{color:#c8f169}
-.ai-platform h3{font-size:27px;margin-top:12px}
-.ai-platform p{color:#d6dfd1}
-.ai-platform small{color:#d2f18f}
-.ai-orbit{position:absolute;right:24px;top:23px;width:88px;height:88px;border:1px solid #c8f16966;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 28px #c8f16922,inset 0 0 24px #c8f16912;animation:orbitPulse 3.4s ease-in-out infinite}
-.ai-orbit span{font:800 25px Manrope,sans-serif;color:#d8f99c;text-shadow:0 0 18px #c8f16999}
-.ai-orbit i{position:absolute;width:7px;height:7px;background:#d7f69a;border-radius:50%;box-shadow:0 0 12px #d7f69a;top:5px;left:17px}
-.ai-orbit i:nth-child(2){top:auto;left:auto;right:-3px;bottom:25px;width:5px;height:5px}
-.ai-orbit i:nth-child(3){top:auto;left:24px;bottom:-3px;width:4px;height:4px}
-.ai-stat{display:flex;align-items:baseline;gap:9px;margin:10px 0 12px}
-.ai-stat strong{font:800 42px/1 Manrope,sans-serif;letter-spacing:-2px;color:#d6f58e;text-shadow:0 0 25px #c8f16955}
-.ai-stat span{font:800 9px Manrope,sans-serif;letter-spacing:1.6px;color:#d7e2ce}
-.platform-value{position:relative;z-index:1;margin:24px auto 0;max-width:760px;padding:19px 24px;border:1px solid #c8d8ac;border-radius:8px;background:#ffffffb8;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;box-shadow:0 12px 35px #34451d0c}
-.platform-value b{display:block;font-size:14px}
-.platform-value small{display:block;margin-top:5px;font-size:10px;color:#707969}
-.value-spark{font-size:22px;color:#86a84b;animation:sparkPulse 2.2s ease-in-out infinite}
-@keyframes aiSweep{to{transform:rotate(360deg)}}
-@keyframes orbitPulse{
-0%,100%{transform:scale(1);box-shadow:0 0 22px #c8f16920}
-50%{transform:scale(1.08);box-shadow:0 0 38px #c8f16955}
+/* Interactive Studio Deck (Right Hero) */
+.deck{
+  background:linear-gradient(160deg,#16201b,#0e1411);
+  border:1px solid rgba(200,241,105,.25);border-radius:20px;padding:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(200,241,105,.08);
+  position:relative;overflow:hidden;
 }
-@keyframes sparkPulse{
-0%,100%{opacity:.55;transform:scale(.85) rotate(0)}
-50%{opacity:1;transform:scale(1.2) rotate(18deg)}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}
+.dots i:first-child{background:#ff6b6b}.dots i:nth-child(2){background:#ffd166}.dots i:nth-child(3){background:var(--lime)}
+.deck-tabs{display:flex;gap:6px;background:rgba(0,0,0,.35);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.deck-tab{
+  background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;
+  padding:7px 11px;border-radius:7px;transition:.2s;
 }
-@media(max-width:560px){
-.ai-orbit{width:68px;height:68px;right:16px;top:17px}
-.ai-platform h3{max-width:150px}
-.platform-value{padding:16px 12px;gap:8px}
-.platform-value b{font-size:12px}
+.deck-tab.active{background:var(--lime);color:#0b0f0d}
+.deck-screen{
+  background:#0a0e0c;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:310px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.stack-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stack-pills span{
+  font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;
+  background:rgba(200,241,105,.08);border:1px solid rgba(200,241,105,.2);color:#dcecb7;
+}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.metric small{display:block;font-size:11px;color:var(--muted)}
+.metric b{font:800 18px Manrope,sans-serif;color:var(--ink)}
+
+/* Sections */
+section{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:40px;flex-wrap:wrap}
+.kicker{font:800 11px Manrope,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--lime)}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.12;letter-spacing:-1.8px;margin:10px 0 0;font-weight:800}
+.sec-desc{max-width:430px;color:var(--muted);font-size:14px;margin:0}
+
+/* 3 Platforms Bento */
+.platforms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.p-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.p-card:hover{transform:translateY(-6px);border-color:rgba(200,241,105,.45);box-shadow:0 24px 55px rgba(0,0,0,.4)}
+.p-card.featured-p{
+  background:linear-gradient(155deg,#18271f,#101713);
+  border-color:rgba(200,241,105,.45);
+}
+.p-num{font:800 11px Manrope,sans-serif;color:var(--lime);letter-spacing:2px}
+.p-card h3{font-size:24px;margin:14px 0 10px}
+.p-card p{color:#c2cbc4;font-size:14px;margin:0 0 18px}
+.p-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:13px;color:#dce4de}
+.p-list li::before{content:"✦ ";color:var(--lime)}
+.p-tag{margin-top:auto;font-size:12px;font-weight:700;color:var(--lime)}
+
+/* Role Shift Banner */
+.shift-box{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.shift-card{border-radius:18px;padding:30px;border:1px solid var(--line)}
+.shift-old{background:rgba(255,255,255,.02)}
+.shift-new{background:linear-gradient(145deg,rgba(200,241,105,.12),rgba(18,24,21,.95));border-color:rgba(200,241,105,.4)}
+.shift-card h3{font-size:22px;margin:8px 0 12px}
+.shift-card ul{margin:0;padding-left:18px;color:#c8d1ca;font-size:14px;display:grid;gap:8px}
+
+/* Interactive Package Finder */
+.finder{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;
+  margin-bottom:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:var(--surface-2);border:1px solid var(--line);color:#d7dfd9;
+  padding:10px 15px;border-radius:10px;font-size:13px;font-weight:700;transition:.2s;
+}
+.chip.active,.chip:hover{background:var(--lime);color:#0b0f0d;border-color:var(--lime)}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;
+  display:flex;flex-direction:column;transition:.3s;
+}
+.price-card.pop{
+  background:linear-gradient(160deg,#1a2a21,#111814);
+  border-color:var(--lime);box-shadow:0 20px 60px rgba(200,241,105,.12);
+}
+.price-card.highlight-match{outline:2px solid var(--lime);transform:translateY(-6px)}
+.tier{font:800 11px Manrope,sans-serif;letter-spacing:2px;color:var(--lime)}
+.amt{font:800 40px Manrope,sans-serif;margin:14px 0 6px}
+.amt small{font-size:15px;color:var(--muted)}
+.price-card ul{list-style:none;padding:16px 0 0;margin:14px 0 24px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13px;color:#cfd7d1}
+.price-card li::before{content:"✓ ";color:var(--lime);font-weight:800}
+.price-card .btn{margin-top:auto}
+
+/* Authority & Guarantees */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.info-card h3{font-size:21px;margin:8px 0 10px}
+.info-card p{color:#c0c9c2;font-size:14px;margin:0}
+
+/* FAQ */
+.faq-list{display:grid;gap:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:0;color:var(--ink);padding:20px 24px;
+  text-align:left;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;
+}
+.faq-a{display:none;padding:0 24px 20px;color:#b8c2ba;font-size:14px}
+.faq-item.open .faq-a{display:block}
+
+/* Final CTA */
+.final-cta{
+  background:linear-gradient(135deg,var(--lime),#dcf896);color:#0b0f0d;
+  border-radius:24px;padding:48px 40px;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:24px;
+}
+.final-cta h2{margin:0;color:#0b0f0d}
+.btn-dark{background:#0b0f0d;color:#fff}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .hero-grid,.platforms-grid,.price-grid,.shift-box,.grid-2{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#0b0f0d;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .burger{display:inline-flex}
 }
 </style>
 </head>
-
 <body>
-<header class="nav">
-<div class="container navin">
-<a class="brand" href="#">SUCCESS<span>.</span> <small>ACADEMY</small></a>
-<nav class="links" id="links">
-<a href="#profession">Մասնագիտություն</a>
-<a href="#why">Մեր առավելությունները</a>
-<a href="#platforms">Հարթակներ</a>
-<a href="#pricing">Փաթեթներ</a>
-<a class="pill" href="#apply">Գրանցվել</a>
-</nav>
-<button class="menu" id="menu" aria-label="Բացել ցանկը">☰</button>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>✦ ԼԻՑԵՆԶԱՎՈՐՎԱԾ ԿԳՄՍՆ ԾՐԱԳԻՐ</span>
+    <span>✦ ՄԻՆՉԵՎ 100,000 ֏ ԵԿԱՄՏԱՀԱՐԿԻ ՎԵՐԱԴԱՐՁ</span>
+    <span>✦ 3 ՀԱՐԹԱԿ՝ SHOPIFY + NEXUS AI (100+ ԳՈՐԾԻՔ) + YOUNG IT TALENT</span>
+    <span>✦ ՀԱՐՅՈՒՐԱՎՈՐ ՀԱՋՈՂԱԿԱՆ ՈՒՍԱՆՈՂՆԵՐ</span>
+    <span>✦ ՄԻՋԱԶԳԱՅԻՆ ՍԵՐՏԻՖԻԿԱՏ ԼԱՎԱԳՈՒՅՆՆԵՐԻՆ</span>
+    <span>✦ ԼԻՑԵՆԶԱՎՈՐՎԱԾ ԿԳՄՍՆ ԾՐԱԳԻՐ</span>
+    <span>✦ ՄԻՆՉԵՎ 100,000 ֏ ԵԿԱՄՏԱՀԱՐԿԻ ՎԵՐԱԴԱՐՁ</span>
+    <span>✦ 3 ՀԱՐԹԱԿ՝ SHOPIFY + NEXUS AI (100+ ԳՈՐԾԻՔ) + YOUNG IT TALENT</span>
+  </div>
 </div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <b>SUCCESS<span>.</span></b>
+      <small>ACADEMY</small>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#platforms">3 Հարթակ</a>
+      <a href="#shift">E-commerce Տարբերությունը</a>
+      <a href="#pricing">Փաթեթներ</a>
+      <a href="#authority">Լիցենզիա և Վերադարձ</a>
+      <a href="#faq">Հարցեր</a>
+      <a class="btn btn-lime" href="#apply">Գրանցվել ↗</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Մենյու">☰</button>
+  </div>
 </header>
 
 <main>
-<section class="hero">
-<div class="container hero-grid">
-<div>
-<div class="kicker">Քո նոր մասնագիտությունը սկսվում է այստեղ</div>
-<h1>Սովորիր նոր մասնագիտություն։ <em>Ֆրիլանս աշխատանք միջազգային և տեղական շուկայում։</em></h1>
-<p>Մենք երաշխավորում ենք՝ կատարելով ծրագրի բոլոր պահանջները՝ դասընթացը կավարտես որպես Shopify և E-commerce ոլորտում լիարժեք պրոֆեսիոնալ մասնագետ։ Կսովորես նաև՝ ինչպես ներկայանալ և աշխատանք գտնել ինչպես միջազգային, այնպես էլ տեղական շուկաներում։</p>
-<div class="actions">
-<a class="darkbtn" href="#apply">ԳՐԱՆՑՎԵԼ ԴԱՍԸՆԹԱՑԻՆ <span>↗</span></a>
-<a class="textlink" href="#profession">Ծանոթանալ ծրագրին ↓</a>
-</div>
-<p class="micro">Երաշխավորված մասնագիտական պատրաստվածություն՝ ծրագրի բոլոր պահանջները կատարելու դեպքում</p>
-</div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge"><span class="pulse"></span> Ոչ միայն կայք հավաքող՝ այլ E-commerce մասնագետ</div>
+        <h1>Սովորիր կառուցել <em>եկամտաբեր E-commerce</em>՝ 3 հարթակի ուժով։</h1>
+        <p class="hero-sub">
+          Մենք չենք սահմանափակվում միայն Shopify-ի կոճակներ ցույց տալով։ Քեզ տալիս ենք IT հիմք, 100+ AI գործիք և միջազգային ստանդարտի Shopify դասեր՝ որպեսզի քո հաջողությունը լինի համակարգի արդյունք, ոչ թե պատահականության։
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-lime" href="#apply">Սկսել մասնագիտությունը ↗</a>
+          <a class="btn btn-ghost" href="#platforms">Տեսնել 3 հարթակները</a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-box"><strong>100+ AI</strong><span>Գործիք Nexus-ում</span></div>
+          <div class="proof-box"><strong>100,000 ֏</strong><span>Եկամտահարկի վերադարձ</span></div>
+          <div class="proof-box"><strong>100s</strong><span>Հաջողակ շրջանավարտ</span></div>
+        </div>
+      </div>
 
-<div class="hero-visual freelance-visual">
-<div class="visual-grid"></div>
-<div class="freelance-window">
-<div class="freelance-top">
-<div class="window-dots"><i></i><i></i><i></i></div>
-<span>FREELANCE WORKSPACE</span>
-<b>PROFILE ↗</b>
-</div>
-<div class="freelance-content">
-<div class="freelance-side">
-<strong>Find work</strong>
-<span class="active">Search jobs</span>
-<span>My proposals</span>
-<span>Saved jobs</span>
-<span>Messages</span>
-</div>
-<div class="freelance-main">
-<div class="freelance-heading">
-<div><small>OPPORTUNITIES</small><b>Find your next project</b></div>
-<span class="search-pill">⌕　Shopify jobs</span>
-</div>
-<div class="job-card">
-<div class="job-icon">S</div>
-<div class="job-info">
-<b>Shopify Store Specialist</b>
-<small>Posted 2 hours ago · Worldwide</small>
-<div class="job-tags"><i>Shopify</i><i>E-commerce</i><i>Store setup</i></div>
-</div>
-<span class="job-match">98% match</span>
-</div>
-<div class="job-card">
-<div class="job-icon pale">✳</div>
-<div class="job-info">
-<b>Shopify Website Support</b>
-<small>Fixed price · Intermediate</small>
-<div class="job-tags"><i>Theme customization</i><i>Support</i></div>
-</div>
-<span class="job-match">New</span>
-</div>
-<div class="proposal-row">
-<span class="proposal-check">✓</span>
-<div><b>Proposal ready to send</b><small>Your skills match this project</small></div>
-<span class="proposal-arrow">↗</span>
-</div>
-</div>
-</div>
-</div>
-<div class="floating-note">
-<span class="floating-icon">↗</span>
-<div><small>YOUR NEXT STEP</small><strong>Apply with confidence</strong></div>
-</div>
-<div class="visual-label">
-<small>LEARN → FIND WORK → GROW</small>
-<strong>Մասնագիտությունից՝ դեպի աշխատանք միջազգային և տեղական շուկաներում</strong>
-</div>
-</div>
-</div>
-</section>
+      <!-- Interactive Studio Preview -->
+      <div class="deck">
+        <div class="deck-top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="deck-tabs" role="tablist">
+            <button class="deck-tab active" data-tab="shopify">Shopify</button>
+            <button class="deck-tab" data-tab="nexus">Nexus AI</button>
+            <button class="deck-tab" data-tab="it">IT Talent</button>
+          </div>
+        </div>
+        <div class="deck-screen" id="deckScreen">
+          <div>
+            <div class="kicker" id="deckKicker">PLATFORM 01 · INTERNATIONAL STANDARD</div>
+            <h3 id="deckTitle" style="font-size:24px;margin:8px 0 10px">Shopify Պրոֆեսիոնալ Հարթակ</h3>
+            <p id="deckBody" style="color:#c2cbc4;font-size:14px;margin:0">
+              Կառուցված միջազգային ստանդարտներով՝ բարձր կոնվերսիայով խանութներ, թեմաների ճարտարապետություն, վճարումներ և իրական հաճախորդների գործիքակազմ։
+            </p>
+          </div>
+          <div>
+            <div class="stack-pills" id="deckPills">
+              <span>Store Architecture</span>
+              <span>CRO & UX</span>
+              <span>Upwork Ready</span>
+            </div>
+            <div class="metric-row">
+              <div class="metric"><small>Ֆորմատ</small><b id="deckM1">Live + Պլատֆորմ</b></div>
+              <div class="metric"><small>Արդյունք</small><b id="deckM2">Zero → Pro</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="trust">
-<div class="container trustin">
-<div class="trustitem"><span class="check">✓</span> Լիցենզավորված կրթական ծրագիր</div>
-<div class="trustitem"><span class="check">✓</span> Անհատական մենթորական աջակցություն</div>
-<div class="trustitem"><span class="check">✓</span> 3 լրացուցիչ կրթական հարթակ</div>
-<div class="trustitem"><span class="check">✓</span> Միջազգային և տեղական աշխատաշուկա</div>
-</div>
-</div>
+  <!-- 3 PLATFORMS -->
+  <section id="platforms">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Մեր գլխավոր առավելությունը շուկայում</div>
+          <h2>Երեք պլատֆորմ՝ որոնք խորացնում են քեզ ամեն ինչի մեջ։</h2>
+        </div>
+        <p class="sec-desc">Եթե ունես սովորելու ցանկություն, համակարգը թույլ չի տա, որ մնաս մակերեսային։</p>
+      </div>
 
-<section class="section" id="journey">
-<div class="container">
-<div class="head">
-<div><div class="over">Քո ճանապարհը</div><h2>Սկզբում՝ մասնագիտություն։ Հետո՝ աշխատանք։</h2></div>
-<p>Մենք սովորեցնում ենք ոչ միայն մասնագիտական հմտությունները, այլև ինչպես դրանք վերածել աշխատանքի հնարավորության։</p>
-</div>
-<div class="steps">
-<article class="step">
-<div class="num">01 / ՍՈՎՈՐԻՐ</div>
-<h3>Տիրապետիր Shopify և E-commerce-ին</h3>
-<p>Սովորիր ստեղծել, ձևավորել և կառավարել առցանց խանութներ։</p>
-</article>
-<article class="step">
-<div class="num">02 / ՊԱՏՐԱՍՏՎԻՐ</div>
-<h3>Սովորիր գտնել պատվերներ</h3>
-<p>Հասկացիր՝ ինչպես աշխատել Upwork-ում, ընտրել ճիշտ աշխատանքներ և գրել մրցունակ առաջարկներ։</p>
-</article>
-<article class="step">
-<div class="num">03 / ԳՈՐԾԻՐ</div>
-<h3>Սկսիր ներկայանալ որպես մասնագետ</h3>
-<p>Սովորիր ներկայացնել հմտություններդ և աշխատել ինչպես միջազգային, այնպես էլ տեղական հաճախորդների հետ։</p>
-</article>
-</div>
-</div>
-</section>
+      <div class="platforms-grid">
+        <article class="p-card featured-p reveal">
+          <div class="p-num">01 / SHOPIFY STUDENT PLATFORM</div>
+          <h3>Shopify Դասերի Պլատֆորմ</h3>
+          <p>Ֆուլ պրոֆեսիոնալ՝ միջազգային ստանդարտներով կառուցված հարթակ՝ գործնական առաջադրանքներով և մենթորական ստուգմամբ։</p>
+          <ul class="p-list">
+            <li>Խանութների կառուցում և վաճառքի տրամաբանություն</li>
+            <li>Կառուցվածքային ամփոփումներ ու թեստեր</li>
+            <li>Պատրաստվածություն միջազգային և տեղական շուկայի համար</li>
+          </ul>
+          <div class="p-tag">Մասնագիտական միջուկ ↗</div>
+        </article>
 
-<section class="section profession" id="profession">
-<div class="container">
-<div class="head">
-<div><div class="over">Մասնագիտություն</div><h2>Ի՞նչ ես սովորելու։</h2></div>
-<p>Shopify մասնագետը աշխատում է Shopify հարթակում օնլայն խանութների ստեղծման և կառավարման հետ։ E-commerce մասնագետը զբաղվում է առցանց առևտրի և թվային վաճառքի գործընթացներով։</p>
-</div>
-<div class="profgrid">
-<article class="profcard">
-<div class="tag">01 — SHOPIFY</div>
-<h3>Shopify մասնագետ</h3>
-<p>Shopify հարթակում օնլայն խանութների ստեղծման, ձևավորման և կառավարման մասնագետ։</p>
-</article>
-<article class="profcard">
-<div class="tag">02 — E-COMMERCE</div>
-<h3>E-commerce մասնագետ</h3>
-<p>Առցանց առևտրի, թվային վաճառքի և e-commerce բիզնեսների կառավարման մասնագետ։</p>
-</article>
-</div>
-<p class="micro" style="margin:18px 0 0;color:#b7beb1!important"></p>
-</div>
-</section>
+        <article class="p-card reveal">
+          <div class="p-num">02 / NEXUS AI</div>
+          <h3>Nexus AI Պլատֆորմ</h3>
+          <p>100+ արհեստական բանականության գործիքներ՝ կայքի ստեղծումը, տեքստերը, ավտոմատացումն ու արագությունը 10x բարձրացնելու համար։</p>
+          <ul class="p-list">
+            <li>100 AI գործիք գործնական կիրառմամբ</li>
+            <li>Արագ նախագծում և խելացի աշխատանքային հոսքեր</li>
+            <li>Մրցակցային առավելություն ֆրիլանսում</li>
+          </ul>
+          <div class="p-tag">AI գերարագություն ↗</div>
+        </article>
 
-<section class="section" id="why">
-<div class="container whygrid">
-<div>
-<div class="over">Ինչո՞ւ Success Academy</div>
-<h2>Ինչո՞ւ են մեր ուսանողները <span style="color:#81974e">հասնում հաջողությունների։</span></h2>
-<p class="intro">Մեր ուսանողների առաջընթացի հիմքում մասնագիտական պատրաստվածությունն է, անհատական աջակցությունը, միջազգային փորձը և լրացուցիչ կրթական հնարավորությունները։</p>
-</div>
-<div class="benefits">
-<div class="benefit">
-<div class="icon">01</div>
-<b>Երեք մեծ կրթական հարթակ</b>
-<p>Nexus AI, Young IT Talent և Shopify ուսանողական հարթակ՝ ներառված դասընթացի արժեքում։</p>
-</div>
-<div class="benefit">
-<div class="icon">02</div>
-<b>Միջազգային ընկերությունների հետ փորձ</b>
-<p>Ծրագրի հեղինակի և դասընթացավարի մեծ փորձը միջազգային ընկերությունների և խոշոր հաճախորդների հետ աշխատանքում։</p>
-</div>
-<div class="benefit">
-<div class="icon">03</div>
-<b>Անհատական մենթորական աջակցություն</b>
-<p>Աջակցություն և ուղղորդում ամբողջ ուսումնական ընթացքի ընթացքում՝ քո առաջընթացին համապատասխան։</p>
-</div>
-<div class="benefit">
-<div class="icon">04</div>
-<b>Իրական աշխատանքային փորձի փոխանցում</b>
-<p>Դասերի ընթացքում ուսումնասիրվում են իրական հաճախորդների նախագծեր և աշխատանքի պրակտիկ մոտեցումներ։</p>
-</div>
-<div class="benefit">
-<div class="icon">05</div>
-<b>Միջազգային շուկայում ուսանողների հաջողություններ</b>
-<p>Մեր ուսանողների հաջողությունները տեսանելի են միջազգային ֆրիլանս շուկայում․ նրանք ներկայանում են որպես Shopify և E-commerce մասնագետներ։</p>
-</div>
-<div class="benefit">
-<div class="icon">06</div>
-<b>Մասնագիտական պատրաստվածության երաշխիք</b>
-<p>Ծրագրի բոլոր պահանջները կատարելու դեպքում ուսանողը ավարտում է որպես լիարժեք պրոֆեսիոնալ մասնագետ։</p>
-</div>
-</div>
-</div>
-</section>
+        <article class="p-card reveal">
+          <div class="p-num">03 / YOUNG IT TALENT</div>
+          <h3>IT Talent Պլատֆորմ</h3>
+          <p>IT բազայից մինչև ծրագրավորման տրամաբանություն՝ որպեսզի հասկանաս կայքի «ներսը», ոչ թե միայն կոճակներ սեղմես։</p>
+          <ul class="p-list">
+            <li>Ինտերնետի, դոմենների և կայքերի ճարտարապետություն</li>
+            <li>Ծրագրավորման մտածողություն և կոդի հիմքեր</li>
+            <li>Վստահություն բարդ տեխնիկական պատվերներում</li>
+          </ul>
+          <div class="p-tag">Խորքային տեխնիկական բազա ↗</div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section learning" id="learning">
-<div class="container learning-grid">
-<div>
-<div class="over">Ինչպես է կազմակերպված ուսուցումը</div>
-<h2 style="font-size:clamp(32px,4.5vw,50px);line-height:1.15;letter-spacing:-2px;margin:12px 0 0">Դասեր, գործնական աշխատանք և անհատական ուղղորդում։</h2>
-<p class="learning-intro">Մեր նպատակը պարզապես նյութը ներկայացնելը չէ։ Մենք հետևում ենք քո առաջընթացին, ստուգում ենք կատարած աշխատանքները և օգնում ճիշտ մասնագիտական ուղղություն ընտրել։</p>
-</div>
+  <!-- SHIFT: SHOPIFY OPERATOR VS E-COMMERCE SPECIALIST -->
+  <section id="shift">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Ինչու են մեր շրջանավարտները հաղթում</div>
+          <h2>Կայք հավաքողից՝ դեպի E-commerce մասնագետ։</h2>
+        </div>
+        <p class="sec-desc">Հարյուրավոր ուսանողների գլխապտույտ հաջողությունը մեկ գործողության հետևանք չէ՝ դա ամբողջ համակարգի արդյունք է։</p>
+      </div>
+      <div class="shift-box reveal">
+        <div class="shift-card shift-old">
+          <div class="kicker" style="color:#9aa59d">ՍՈՎՈՐԱԿԱՆ ԴԱՍԸՆԹԱՑ</div>
+          <h3>Միայն գործիքի իմացություն</h3>
+          <ul>
+            <li>Կարողանում է միայն շաբլոն տեղադրել</li>
+            <li>Կախված է ուրիշներից՝ փոքր կոդի կամ տրամաբանության դեպքում</li>
+            <li>Դժվարանում է ներկայանալ որպես ամբողջական մասնագետ</li>
+          </ul>
+        </div>
+        <div class="shift-card shift-new">
+          <div class="kicker">SUCCESS ACADEMY</div>
+          <h3>Լիարժեք E-commerce մասնագետ</h3>
+          <ul>
+            <li>Հասկանում է վաճառքի, UX-ի և խանութի կառավարման ամբողջ շղթան</li>
+            <li>Տիրապետում է IT բազային և 100+ AI գործիքների</li>
+            <li>Մրցունակ է Upwork-ում, միջազգային և տեղական շուկաներում</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="learning-cards">
-<article class="learning-card">
-<div class="lno">01 · ԱՌՑԱՆՑ ԴԱՍԵՐ</div>
-<h3>Շաբաթական 2 առցանց հանդիպում՝ 2 ժամով</h3>
-<p>Դասերն անցկացվում են առցանց՝ ամեն երկուշաբթի և հինգշաբթի։ Յուրաքանչյուր հանդիպումը տևում է 2 ժամ։</p>
-<div class="class-times">
-<div><b>12:30</b><span>Ցերեկային խումբ</span></div>
-<div><b>19:30</b><span>Երեկոյան խումբ</span></div>
-</div>
-<p class="switch-note">Եթե որևէ պատճառով չես կարողանում մասնակցել քո խմբի դասին, կարող ես միանալ մյուս խմբին։</p>
-</article>
+  <!-- PRICING + INTERACTIVE FINDER -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Փաթեթներ</div>
+          <h2>Ընտրիր քո մեկնարկային կետը։</h2>
+        </div>
+        <p class="sec-desc">Բոլոր փաթեթները ներառում են կրթական հարթակների հասանելիություն և գործնական ուղղորդում։</p>
+      </div>
 
-<article class="learning-card">
-<div class="lno">02 · ԱՆՀԱՏԱԿԱՆ ԱՇԽԱՏԱՆՔ</div>
-<h3>Աշխատանքների ստուգում և մանրամասն ֆիդբեք</h3>
-<p>Յուրաքանչյուր երկու դասից հետո ստուգում ենք քո անհատական առաջադրանքները և տրամադրում մանրամասն ֆիդբեք՝ կոնկրետ դիտարկումներով, ուղղումներով ու խորհուրդներով։</p>
-</article>
+      <div class="finder reveal">
+        <div>
+          <strong style="display:block;font-size:15px">Ինտերակտիվ ընտրիչ՝ ո՞ր փաթեթն է քոնը։</strong>
+          <span style="font-size:13px;color:var(--muted)">Սեղմիր քո կարգավիճակը, և մենք կընդգծենք համապատասխան փաթեթը։</span>
+        </div>
+        <div class="chips">
+          <button class="chip active" data-pkg="full">Սկսում եմ զրոյից</button>
+          <button class="chip" data-pkg="switch">Ունեմ IT/աշխատանքային փորձ</button>
+          <button class="chip" data-pkg="biz">Ունեմ սեփական բիզնես</button>
+        </div>
+      </div>
 
-<article class="learning-card">
-<div class="lno">03 · ՈՒՍՈՒՑՄԱՆ ՁԵՎԱՉԱՓ</div>
-<h3>Խմբային ուսուցում՝ անհատական մենթորական աջակցությամբ</h3>
-<p>Ուսուցումը խմբային է՝ բոլոր ուսանողների անհատական աշխատանքների հիման վրա և անհատական մենթորական աջակցությամբ։</p>
-</article>
+      <div class="price-grid">
+        <article class="price-card" data-card="biz">
+          <div class="tier">BUSINESS</div>
+          <div class="amt">59,000 <small>֏</small></div>
+          <p style="color:var(--muted);font-size:13px;margin:0">Սեփական օնլայն խանութը զարգացնելու և կառավարելու համար։</p>
+          <ul>
+            <li>Shopify և E-commerce հիմունքներ</li>
+            <li>Սեփական բիզնեսի վաճառքի տրամաբանություն</li>
+            <li>Ուսանողական հարթակ և նյութեր</li>
+            <li>1 ամիս հետադարձ կապ</li>
+          </ul>
+          <a class="btn btn-ghost" href="#apply">Ընտրել Business ↗</a>
+        </article>
 
-<article class="learning-card">
-<div class="lno">04 · ՎԵՐՋՆԱԿԱՆ ԱՆՀԱՏԱԿԱՆ ՍԵՍԻԱ</div>
-<h3>Քո փորձին համապատասխան մասնագիտական դիրքավորում</h3>
-<p>Վերջնական փուլում անցկացնում ենք անհատական սեսիա՝ հասկանալու քո նախորդ գիտելիքները, ներկա աշխատանքային փորձը և Shopify-ում կատարած աշխատանքը։ Դրանց հիման վրա որոշում ենք՝ ինչպես ճիշտ ներկայացնել քեզ որպես մասնագետ։</p>
-</article>
+        <article class="price-card pop highlight-match" data-card="full">
+          <div class="tier">FULL PROGRAM · ԱՄԵՆԱԸՆԴԳՐԿՈՒՆ</div>
+          <div class="amt">79,000 <small>֏</small></div>
+          <p style="color:#c8d1ca;font-size:13px;margin:0">Զրոյից մինչև E-commerce մասնագետ՝ 3 հարթակով և ֆրիլանս պատրաստվածությամբ։</p>
+          <ul>
+            <li>Ամբողջական Shopify + E-commerce ծրագիր</li>
+            <li>Nexus AI (100+ գործիք) և Young IT Talent հասանելիություն</li>
+            <li>Upwork պրոֆիլ և առաջարկների ռազմավարություն</li>
+            <li>Անհատական մենթորական աջակցություն</li>
+          </ul>
+          <a class="btn btn-lime" href="#apply">Ընտրել Full Program ↗</a>
+        </article>
 
-<div class="learning-note">
-<b>Վերջնական անհատական սեսիա՝ քո մասնագիտական ուղղությունը հստակեցնելու համար։</b>
-Shopify ոլորտն ունի տարբեր մասնագիտական ճյուղեր, և բոլորի համար նույն ուղին արդյունավետ չէ։ Վերջնական անհատական հանդիպման ընթացքում ուսումնասիրում ենք քո նախորդ գիտելիքները, աշխատանքային փորձն ու դասընթացի ընթացքում կատարած աշխատանքը, ապա ընտրում քեզ առավել համապատասխան ուղղությունն ու մշակում՝ ինչպես ներկայանալ այդ մասնագիտացմամբ։ Ճիշտ ընտրությունը կարող է էական ազդեցություն ունենալ քո մրցունակության և աշխատանք գտնելու արագության վրա։
-</div>
-</div>
-</div>
-</section>
+        <article class="price-card" data-card="switch">
+          <div class="tier">CAREER SWITCH</div>
+          <div class="amt">69,000 <small>֏</small></div>
+          <p style="color:var(--muted);font-size:13px;margin:0">Փորձ ունեցող մասնագետների համար՝ դեպի E-commerce անցնելու համար։</p>
+          <ul>
+            <li>Shopify և E-commerce մասնագիտացում</li>
+            <li>Upwork պրոֆիլի կարգավորում</li>
+            <li>Ֆրիլանս շուկայի դիրքավորում</li>
+            <li>2 ամիս հետադարձ կապ</li>
+          </ul>
+          <a class="btn btn-ghost" href="#apply">Ընտրել Career Switch ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section platforms" id="platforms">
-<div class="container">
-<div class="head">
-<div>
-<div class="over">Երեք պրեմիում կրթական հարթակ՝ ներառված արժեքում</div>
-<h2>Սովորիր ավելին՝ երեք առանձին հարթակներով։</h2>
-</div>
-<p>Դասընթացի արժեքում ներառված են երեք մասնագիտացված կրթական հարթակներ։ Դրանցից յուրաքանչյուրը լրացնում է քո մասնագիտական զարգացումը՝ առանց առանձին բաժանորդագրության։</p>
-</div>
+  <!-- AUTHORITY & LICENSE -->
+  <section id="authority">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Պաշտոնական հիմք և վստահություն</div>
+          <h2>Լիցենզավորված ծրագիր, վերադարձ և սերտիֆիկատ։</h2>
+        </div>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="info-card">
+          <div class="kicker">ԿՐԹՈՒԹՅԱՆ ՆԱԽԱՐԱՐՈՒԹՅՈՒՆ</div>
+          <h3>Լիցենզավորված կրթական ծրագիր</h3>
+          <p>Ծրագիրը լիցենզավորված է Կրթության նախարարության կողմից։ Բոլոր իրավական տվյալներն ու պայմանները տրամադրվում են թափանցիկ՝ մինչև գրանցումը։</p>
+        </div>
+        <div class="info-card">
+          <div class="kicker">ՀԱՐԿԱՅԻՆ ՎԵՐԱԴԱՐՁ</div>
+          <h3>Մինչև 100,000 ֏ եկամտահարկի վերադարձ</h3>
+          <p>Օրենսդրությամբ սահմանված պահանջներին համապատասխանելու դեպքում կարող ես օգտվել ուսման վարձի եկամտահարկի վերադարձի հնարավորությունից։</p>
+        </div>
+        <div class="info-card">
+          <div class="kicker">ՎՃԱՐՄԱՆ ՃԿՈՒՆՈՒԹՅՈՒՆ</div>
+          <h3>Rocket Line տարբերակ</h3>
+          <p>Դասընթացի վճարումը կարող ես կազմակերպել նաև Rocket Line-ի միջոցով՝ հարմարավետ մեկնարկի համար։</p>
+        </div>
+        <div class="info-card">
+          <div class="kicker">ՄԻՋԱԶԳԱՅԻՆ ՃԱՆԱՉՈՒՄ</div>
+          <h3>Միջազգային սերտիֆիկատ լավագույններին</h3>
+          <p>Լավագույն արդյունք ցուցաբերած ուսանողները ստանում են միջազգային սերտիֆիկատ՝ ուժեղացնելով իրենց պորտֆոլիոն։</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="platformgrid">
-<article class="platform ai-platform">
-<div class="ai-orbit"><span>AI</span><i></i><i></i><i></i></div>
-<div class="pnum">PLATFORM 01 · AI POWERED</div>
-<h3>Nexus AI</h3>
-<div class="ai-stat"><strong>100+</strong><span>AI ԳՈՐԾԻՔ</span></div>
-<p>Ծանոթացիր արհեստական բանականության ավելի քան 100 գործիքի և սովորիր կիրառել դրանք աշխատանքում՝ արագությունը, արդյունավետությունն ու հնարավորություններդ մեծացնելու համար։</p>
-<small>ԱՐՀԵՍՏԱԿԱՆ ԲԱՆԱԿԱՆՈՒԹՅՈՒՆ ԵՎ ԳՈՐԾՆԱԿԱՆ ԿԻՐԱՌՈՒՄ ↗</small>
-</article>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">FAQ</div>
+          <h2>Հաճախ տրվող հարցեր</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q">Ինչո՞վ է սա տարբերվում սովորական Shopify դասընթացներից։ <span>−</span></button>
+          <div class="faq-a">Դու ստանում ես 3 հարթակ՝ Shopify պլատֆորմ, Nexus AI (100+ գործիք) և Young IT Talent (IT բազայից մինչև ծրագրավորման տրամաբանություն), որպեսզի դառնաս լիարժեք E-commerce մասնագետ։</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Արդյո՞ք երեք հարթակների համար առանձին պետք է վճարեմ։ <span>＋</span></button>
+          <div class="faq-a">Ոչ, հասանելիությունը ներառված է ծրագրի շրջանակում՝ առանց ավելորդ բաժանորդագրությունների։</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Կարո՞ղ եմ սկսել զրոյից։ <span>＋</span></button>
+          <div class="faq-a">Այո։ Ծրագիրը կառուցված է այնպես, որ բազային գիտելիքներից քայլ առ քայլ հասնես պրոֆեսիոնալ մակարդակի։</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<article class="platform">
-<div class="pnum">PLATFORM 02</div>
-<h3>Young IT Talent</h3>
-<p>IT հիմունքներ, ինտերնետի և կայքերի կառուցվածք, ծրագրավորման տրամաբանություն ու կոդի հիմքեր։</p>
-<small>IT ԳԻՏԵԼԻՔՆԵՐ ԵՎ ՀԻՄՔԵՐ ↗</small>
-</article>
-
-<article class="platform">
-<div class="pnum">PLATFORM 03</div>
-<h3>Shopify Student Platform</h3>
-<p>Ամբողջական տեսադասեր, կարճ ամփոփումներ, ուսումնական նյութեր և թեստեր՝ կրկնելու ու գիտելիքներդ ամրապնդելու համար։</p>
-<small>ԴԱՍԵՐ ԵՎ ՈՒՍՈՒՄՆԱԿԱՆ ՆՅՈՒԹԵՐ ↗</small>
-</article>
-</div>
-
-<div class="platform-value">
-<span class="value-spark">✦</span>
-<div>
-<b>Երեք առանձին կրթական հարթակ։ Մեկ ամբողջական ծրագրի արժեքում։</b>
-<small>AI գործիքներ · IT հիմքեր · Shopify մասնագիտական ուսուցում</small>
-</div>
-<span class="value-spark">✦</span>
-</div>
-</div>
-</section>
-
-<section class="section pricing" id="pricing">
-<div class="container">
-<div class="head">
-<div><div class="over">Դասընթացի արժեքը</div><h2>Ընտրիր քեզ համապատասխան փաթեթը։</h2></div>
-<p>Բոլոր փաթեթները ներառում են Shopify ուսուցում և ուսանողական հարթակի հասանելիություն։</p>
-</div>
-
-<div class="pricegrid">
-<article class="pricecard">
-<div class="tier">BUSINESS</div>
-<div class="price">59,000 <small>֏</small></div>
-<p>Նրանց համար, ովքեր ցանկանում են գիտելիքն օգտագործել սեփական բիզնեսում։</p>
-<ul class="includes">
-<li>Shopify և E-commerce դասընթաց</li>
-<li>Սեփական օնլայն բիզնեսի զարգացման գիտելիքներ</li>
-<li>Ուսանողական հարթակ և նյութեր</li>
-<li>1 ամիս հետադարձ կապ</li>
-</ul>
-<a class="pill" href="#package-guide">Տեսնել՝ ում համար է</a>
-</article>
-
-<article class="pricecard featured">
-<div class="tier">FULL PROGRAM · ԱՄԵՆԱԸՆԴԳՐԿՈՒՆ</div>
-<div class="price">79,000 <small>֏</small></div>
-<p>Զրոյից մինչև պրոֆեսիոնալ մասնագետ՝ միջազգային և տեղական շուկաներում աշխատելու պատրաստվածությամբ։</p>
-<ul class="includes">
-<li>Ամբողջական Shopify և E-commerce ծրագիր՝ զրոյից</li>
-<li>Մասնագիտական պատրաստվածություն</li>
-<li>Upwork պրոֆիլ և աշխատանքի որոնման ռազմավարություն</li>
-<li>Անհատական աջակցություն</li>
-<li>Տեսադասեր և ուսումնական հարթակներ</li>
-</ul>
-<a class="pill" href="#package-guide">Տեսնել՝ ում համար է</a>
-</article>
-
-<article class="pricecard">
-<div class="tier">CAREER SWITCH</div>
-<div class="price">69,000 <small>֏</small></div>
-<p>IT հիմքեր և աշխատանքային փորձ ունեցող մասնագետների համար։</p>
-<ul class="includes">
-<li>Shopify և E-commerce մասնագիտացում</li>
-<li>Upwork պրոֆիլի կարգավորում</li>
-<li>Ֆրիլանս աշխատանքի ռազմավարություն</li>
-<li>2 ամիս հետադարձ կապ</li>
-</ul>
-<a class="pill" href="#package-guide">Տեսնել՝ ում համար է</a>
-</article>
-</div>
-</div>
-</section>
-
-<section class="section" id="package-guide" style="padding-top:0;background:#fffefa">
-<div class="container">
-<div class="head">
-<div><div class="over">Օգնենք ընտրել</div><h2>Ո՞ր փաթեթն է քեզ համապատասխանում։</h2></div>
-<p>Ընտրությունը կախված է քո այսօրվա գիտելիքներից և նպատակներից։</p>
-</div>
-
-<div class="officialgrid">
-<article class="officialcard">
-<div class="over">59,000 ֏ · BUSINESS</div>
-<h3>Եթե ունես սեփական բիզնես</h3>
-<p>Այս փաթեթը նրանց համար է, ովքեր ցանկանում են սովորել Shopify և E-commerce՝ սեփական օնլայն բիզնեսը զարգացնելու, խանութը կառավարելու և վաճառքի հնարավորություններն ընդլայնելու նպատակով։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">79,000 ֏ · FULL PROGRAM</div>
-<h3>Եթե սկսում ես ամբողջությամբ զրոյից</h3>
-<p>Նախնական գիտելիքներ պետք չեն։ Ծրագիրը նախատեսված է քեզ զրոյից մասնագիտական մակարդակի հասցնելու և Shopify և E-commerce ոլորտում միջազգային ու տեղական շուկաներում աշխատանք գտնելու համար անհրաժեշտ հմտություններ տալու նպատակով։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">69,000 ֏ · CAREER SWITCH</div>
-<h3>Եթե արդեն ունես IT գիտելիքներ կամ փորձ</h3>
-<p>Եթե ունես IT հիմքեր, աշխատել ես ֆրիլանս հարթակներում կամ արդեն ունես մասնագիտական փորձ, այս փաթեթը կօգնի փոխել ուղղությունը և մասնագիտանալ Shopify ու E-commerce ոլորտում՝ ընդլայնելով աշխատանքի հնարավորություններդ։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">ՉԵՍ ԿՈՂՄՆՈՐՈՇՎՈՒՄ՞</div>
-<h3>Օգնենք ճիշտ ընտրել</h3>
-<p>Գրիր մեզ, պատմիր քո փորձի և նպատակի մասին, և կօգնենք ընտրել համապատասխան փաթեթը։</p>
-<a class="pill" href="https://instagram.com/freelance_to_success" target="_blank" rel="noopener" style="margin-top:16px">Ստանալ խորհրդատվություն ↗</a>
-</article>
-</div>
-</div>
-</section>
-
-<section class="section results">
-<div class="container">
-<div class="head">
-<div>
-<div class="over">Success Academy-ի ուսանողները</div>
-<h2>Մեր ուսանողների գլխապտույտ հաջողությունները կարող եք գտնել Upwork-ում։</h2>
-</div>
-<p>Մեր շրջանավարտները ներկայանում են որպես Shopify և E-commerce մասնագետներ՝ իրենց հնարավորությունները զարգացնելով ինչպես միջազգային, այնպես էլ տեղական շուկաներում։ Նրանց միջազգային աշխատանքը տեսանելի է նաև Upwork-ում։</p>
-</div>
-
-<div class="resultbox">
-<h3>Բացեք Upwork-ը և որոնեք՝ <span style="color:#78933d">Shopify Armenia</span></h3>
-<div>
-<p>Տեսեք հայաստանյան Shopify մասնագետների պրոֆիլները, նրանց ծառայություններն ու հաճախորդների հետ աշխատանքը։ Success Academy-ի ուսանողների հաջողությունները կարող եք բացահայտել հենց այդ որոնմամբ։</p>
-<div class="resultchips">
-<span>Shopify Armenia</span>
-<span>Upwork պրոֆիլներ</span>
-<span>Միջազգային նախագծեր</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="container">
-<div class="head">
-<div><div class="over">Պաշտոնական և վճարման պայմաններ</div><h2>Կարևոր տեղեկություն՝ մինչև գրանցվելը։</h2></div>
-<p>Ուսման պայմանները, իրավական հիմքերը և վճարման տարբերակները ներկայացված են հստակ։</p>
-</div>
-
-<div class="officialgrid">
-<article class="officialcard">
-<div class="over">ԿՐԹԱԿԱՆ ԾՐԱԳԻՐ</div>
-<h3>Լիցենզավորված կրթական ծրագիր</h3>
-<p>Կրթական ծրագրի լիցենզավորման տվյալներն ու իրավական հիմքը տրամադրվում են ուսանողին մինչև գրանցումը։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">ՀԱՐԿԱՅԻՆ ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆ</div>
-<h3>Ուսման վարձի եկամտային հարկի վերադարձ</h3>
-<p>Օրենսդրությամբ սահմանված դեպքերում և պահանջներին համապատասխանելու դեպքում հնարավոր է օգտվել ուսման վարձի վերադարձի հնարավորությունից։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">ՎՃԱՐՄԱՆ ՏԱՐԲԵՐԱԿ</div>
-<h3>Rocket Line</h3>
-<p>Դասընթացի վճարումը հնարավոր է կատարել նաև Rocket Line-ի միջոցով։ Մանրամասների համար կապ հաստատիր մեզ հետ։</p>
-</article>
-
-<article class="officialcard">
-<div class="over">ԼՐԱՑՈՒՑԻՉ ՀՆԱՐԱՎՈՐՈՒԹՅՈՒՆ</div>
-<h3>Լավագույն ուսանողների հավաստագիր</h3>
-<p>Լավագույն արդյունք ցուցաբերած ուսանողները կարող են ստանալ միջազգային հավաստագիր։ Հավաստագրի տրամադրման պայմանները ներկայացվում են ծրագրի ընթացքում։</p>
-</article>
-</div>
-</div>
-</section>
-
-<section class="section" style="padding-top:0">
-<div class="container">
-<div class="head">
-<div><div class="over">Հաճախ տրվող հարցեր</div><h2>Ունե՞ս հարցեր։</h2></div>
-</div>
-
-<div class="faq">
-<div class="faqrow">
-<button class="faqbtn">Պե՞տք է ունենալ նախնական գիտելիքներ։ <span>＋</span></button>
-<div class="faqanswer">Դասընթացը նախատեսված է նաև սկսնակների համար։ Ուսուցումը սկսվում է հիմքերից և քայլ առ քայլ անցնում գործնական թեմաներին։</div>
-</div>
-
-<div class="faqrow">
-<button class="faqbtn">Դասընթացից հետո կկարողանա՞մ աշխատանք գտնել։ <span>＋</span></button>
-<div class="faqanswer">Դասընթացի ընթացքում ստանում ես մասնագիտական պատրաստվածություն և միջազգային շուկայում աշխատանք փնտրելու, դիմելու ու հաճախորդների հետ աշխատելու գործիքներ։ Աշխատանքի արդյունքը կախված է նաև քո ակտիվությունից և շուկայի պահանջարկից։</div>
-</div>
-
-<div class="faqrow">
-<button class="faqbtn">Երեք հարթակների համար առանձի՞ն պետք է վճարել։ <span>＋</span></button>
-<div class="faqanswer">Երեք հարթակների հասանելիությունը ներառված է դասընթացի արժեքում։</div>
-</div>
-
-<div class="faqrow">
-<button class="faqbtn">Ինչպե՞ս կարող եմ գրանցվել։ <span>＋</span></button>
-<div class="faqanswer">Սեղմիր «Գրանցվել» կոճակը և գրիր մեզ Instagram-ում։ Մեր թիմը կուղարկի խմբերի, դասերի և վճարման մանրամասները։</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="final" id="apply">
-<div class="container finalin">
-<h2>Պատրա՞ստ ես սովորել նոր մասնագիտություն և սկսել քո ճանապարհը։</h2>
-<a class="darkbtn" href="https://instagram.com/freelance_to_success" target="_blank" rel="noopener">ԳՐԱՆՑՎԵԼ SUCCESS ACADEMY-ՈՒՄ ↗</a>
-</div>
-</section>
+  <!-- FINAL CTA -->
+  <section id="apply" style="padding-top:0">
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <div>
+          <div style="font:800 11px Manrope,sans-serif;letter-spacing:2px;opacity:.75">NEXT STEP</div>
+          <h2>Պատրա՞ստ ես դառնալ E-commerce մասնագետ։</h2>
+        </div>
+        <a class="btn btn-dark" href="https://instagram.com/freelance_to_success" target="_blank" rel="noopener">Գրանցվել Instagram-ում ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-<div class="container footin">
-<div class="footbrand">SUCCESS ACADEMY</div>
-<div>Shopify & E-commerce · Freelancing</div>
-<a href="https://instagram.com/freelance_to_success" target="_blank" rel="noopener">Instagram ↗</a>
-</div>
+  <div class="wrap foot-in">
+    <div><strong>SUCCESS ACADEMY</strong> · E-commerce, Shopify, Nexus AI & IT Talent</div>
+    <a href="https://instagram.com/freelance_to_success" target="_blank" rel="noopener">@freelance_to_success ↗</a>
+  </div>
 </footer>
 
 <script>
-const menu=document.getElementById('menu'),links=document.getElementById('links');
-menu.addEventListener('click',()=>links.classList.toggle('show'));
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('show')));
-document.querySelectorAll('.faqbtn').forEach(btn=>btn.addEventListener('click',()=>{
-const row=btn.parentElement;
-row.classList.toggle('open');
-btn.querySelector('span').textContent=row.classList.contains('open')?'−':'＋';
-}));
+// Mobile menu
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-// Staggered scroll reveals for cards and content panels
-document.documentElement.classList.add('reveal-ready');
-const revealItems=document.querySelectorAll('.learning-card,.platform,.pricecard,.officialcard,.benefit,.resultbox,.step,.profcard');
-revealItems.forEach((item,index)=>item.style.setProperty('--delay',`${(index%4)*95}ms`));
-if('IntersectionObserver' in window){
-const revealObserver=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add('is-visible');
-revealObserver.unobserve(entry.target);
-}
+// Hero interactive deck tabs
+const tabsData = {
+  shopify: {
+    kicker: 'PLATFORM 01 · INTERNATIONAL STANDARD',
+    title: 'Shopify Պրոֆեսիոնալ Հարթակ',
+    body: 'Կառուցված միջազգային ստանդարտներով՝ բարձր կոնվերսիայով խանութներ, թեմաների ճարտարապետություն, վճարումներ և իրական հաճախորդների գործիքակազմ։',
+    pills: ['Store Architecture', 'CRO & UX', 'Upwork Ready'],
+    m1: 'Live + Պլատֆորմ',
+    m2: 'Zero → Pro'
+  },
+  nexus: {
+    kicker: 'PLATFORM 02 · AI ACCELERATOR',
+    title: 'Nexus AI — 100+ Գործիք',
+    body: 'Սովորիր կիրառել արհեստական բանականության 100+ գործիքներ՝ տեքստերի, վիզուալների, ավտոմատացման և կայքի ստեղծման արագությունը կտրուկ բարձրացնելու համար։',
+    pills: ['100+ AI Tools', 'Prompt Systems', 'Automation'],
+    m1: '10x Արագություն',
+    m2: 'Ներառված է'
+  },
+  it: {
+    kicker: 'PLATFORM 03 · DEEP FOUNDATION',
+    title: 'Young IT Talent — IT Բազայից Կոդ',
+    body: 'Հիմնարար IT գիտելիքներ՝ մինչև ծրագրավորման տրամաբանություն, որպեսզի հասկանաս կայքի ճարտարապետությունը և չվախենաս բարդ նախագծերից։',
+    pills: ['Web Logic', 'Code Basics', 'Architecture'],
+    m1: 'IT → Dev Logic',
+    m2: 'Խորքային բազա'
+  }
+};
+document.querySelectorAll('.deck-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.deck-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const d = tabsData[btn.dataset.tab];
+    document.getElementById('deckKicker').textContent = d.kicker;
+    document.getElementById('deckTitle').textContent = d.title;
+    document.getElementById('deckBody').textContent = d.body;
+    document.getElementById('deckM1').textContent = d.m1;
+    document.getElementById('deckM2').textContent = d.m2;
+    document.getElementById('deckPills').innerHTML = d.pills.map(p => `<span>${p}</span>`).join('');
+  });
 });
-},{threshold:.14,rootMargin:'0px 0px -35px 0px'});
-revealItems.forEach(item=>revealObserver.observe(item));
-}else{
-revealItems.forEach(item=>item.classList.add('is-visible'));
-}
+
+// Package finder
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'))
+    chip.classList.add('active');
+    const target = chip.dataset.pkg;
+    document.querySelectorAll('.price-card').forEach(card => {
+      card.classList.toggle('highlight-match', card.dataset.card === target);
+    });
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    item.classList.toggle('open');
+    q.querySelector('span').textContent = item.classList.contains('open') ? '−' : '＋';
+  });
+});
+
+// Scroll reveals
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
