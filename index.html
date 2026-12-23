@@ -1,1 +1,2155 @@
 
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Academy — E-commerce կրթություն</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --warm-ivory: #F5EFE6;
+            --soft-sand: #E6DFD3;
+            --muted-olive: #7A7F74;
+            --charcoal: #2F2F2F;
+            --muted-bronze: #C6A98B;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Noto Sans Armenian', sans-serif;
+            background-color: var(--warm-ivory);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Noto Serif Armenian', serif;
+        }
+
+        .inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 239, 230, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(122, 127, 116, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--muted-bronze);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--muted-olive);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(198, 169, 139, 0.15);
+            color: var(--muted-bronze);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--muted-olive);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--muted-olive);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(47, 47, 47, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--charcoal);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            height: 600px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 10%;
+            left: 10%;
+            width: 280px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            top: 40%;
+            right: 5%;
+            width: 260px;
+            animation-delay: 1s;
+        }
+
+        .floating-card.card-3 {
+            bottom: 15%;
+            left: 15%;
+            width: 300px;
+            animation-delay: 2s;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+        }
+
+        .card-content {
+            font-size: 0.85rem;
+            color: var(--muted-olive);
+            line-height: 1.6;
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--muted-olive);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Abstract shapes */
+        .abstract-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--muted-bronze);
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--muted-olive);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Navigation Cards Section */
+        .nav-cards-section {
+            padding: 6rem 5%;
+            background: var(--soft-sand);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--muted-olive);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .nav-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .nav-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--muted-bronze), var(--muted-olive));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .nav-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+        }
+
+        .nav-card p {
+            color: var(--muted-olive);
+            line-height: 1.7;
+        }
+
+        /* E-commerce Section */
+        .ecommerce-section {
+            padding: 8rem 5%;
+            background: var(--warm-ivory);
+        }
+
+        .ecommerce-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .ecommerce-content h2 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .ecommerce-content p {
+            font-size: 1.05rem;
+            color: var(--muted-olive);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .ecommerce-visual {
+            position: relative;
+            height: 500px;
+        }
+
+        .browser-mockup {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .browser-header {
+            background: var(--soft-sand);
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--muted-olive);
+            opacity: 0.3;
+        }
+
+        .browser-content {
+            padding: 2rem;
+            height: calc(100% - 50px);
+            background: linear-gradient(135deg, var(--warm-ivory), var(--soft-sand));
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mock-product {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .mock-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+        }
+
+        .mock-details {
+            flex: 1;
+        }
+
+        .mock-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .mock-price {
+            font-family: 'Inter', sans-serif;
+            color: var(--muted-bronze);
+            font-weight: 700;
+        }
+
+        /* Skills Grid */
+        .skills-section {
+            margin-top: 5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            font-size: 0.9rem;
+            color: var(--muted-olive);
+            line-height: 1.6;
+        }
+
+        /* Career Section */
+        .career-section {
+            padding: 8rem 5%;
+            background: var(--soft-sand);
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .career-visual {
+            position: relative;
+        }
+
+        .profile-mockup {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--soft-sand);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+        }
+
+        .profile-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-info p {
+            color: var(--muted-olive);
+            font-size: 0.9rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--warm-ivory);
+            border-radius: 10px;
+        }
+
+        .profile-stat-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .profile-stat-label {
+            font-size: 0.8rem;
+            color: var(--muted-olive);
+            margin-top: 0.25rem;
+        }
+
+        .career-list {
+            list-style: none;
+        }
+
+        .career-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(122, 127, 116, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .career-list li::before {
+            content: '→';
+            color: var(--muted-bronze);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 8rem 5%;
+            background: var(--warm-ivory);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(47, 47, 47, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-image::after {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(198, 169, 139, 0.15);
+            color: var(--muted-bronze);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card p {
+            color: var(--muted-olive);
+            line-height: 1.7;
+        }
+
+        /* Platforms Section */
+        .platforms-section {
+            padding: 8rem 5%;
+            background: var(--soft-sand);
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .platform-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+            opacity: 0.1;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .platform-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .platform-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .platform-card p {
+            color: var(--muted-olive);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .platform-features {
+            list-style: none;
+        }
+
+        .platform-features li {
+            padding: 0.5rem 0;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .platform-features li::before {
+            content: '✓';
+            color: var(--muted-bronze);
+            font-weight: 700;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            background: rgba(198, 169, 139, 0.15);
+            color: var(--muted-bronze);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 5%;
+            background: var(--warm-ivory);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .instructor-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .instructor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            margin: 0 auto 1.5rem;
+        }
+
+        .instructor-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .instructor-card p {
+            color: var(--muted-olive);
+            line-height: 1.7;
+        }
+
+        .about-content h2 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: var(--muted-olive);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .principle-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .principle-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 8rem 5%;
+            background: var(--soft-sand);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 2rem;
+            background: var(--muted-bronze);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .pricing-description {
+            color: var(--muted-olive);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card.featured .pricing-description {
+            color: rgba(245, 239, 230, 0.8);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(122, 127, 116, 0.1);
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-bottom-color: rgba(245, 239, 230, 0.1);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--muted-bronze);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .pricing-card:not(.featured) .pricing-cta {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+        }
+
+        .pricing-card.featured .pricing-cta {
+            background: var(--warm-ivory);
+            color: var(--charcoal);
+        }
+
+        .pricing-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 6rem 5%;
+            background: var(--warm-ivory);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .trust-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .trust-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--muted-bronze), var(--muted-olive));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .trust-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .trust-card p {
+            color: var(--muted-olive);
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 8rem 5%;
+            background: var(--soft-sand);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-question {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--muted-bronze);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 2rem 2rem;
+            color: var(--muted-olive);
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 5%;
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            background: var(--muted-bronze);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-primary:hover {
+            background: var(--muted-olive);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(198, 169, 139, 0.3);
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            color: var(--warm-ivory);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--warm-ivory);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-secondary:hover {
+            background: var(--warm-ivory);
+            color: var(--charcoal);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--warm-ivory);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(245, 239, 230, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Noto Serif Armenian', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--warm-ivory);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 239, 230, 0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .ecommerce-grid,
+            .career-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                height: 400px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .floating-card {
+                width: 200px !important;
+                padding: 1rem;
+            }
+
+            .floating-card.card-1 {
+                left: 5%;
+            }
+
+            .floating-card.card-2 {
+                right: 0;
+            }
+
+            .floating-card.card-3 {
+                left: 5%;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-cards-grid,
+            .skills-grid,
+            .projects-grid,
+            .platforms-grid,
+            .pricing-grid,
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .instructor-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Success Academy</div>
+            <ul class="nav-links">
+                <li><a href="#home">Գլխավոր</a></li>
+                <li><a href="#ecommerce">Մասնագիտություն</a></li>
+                <li><a href="#career">Կարիերա</a></li>
+                <li><a href="#projects">Նախագծեր</a></li>
+                <li><a href="#pricing">Փաթեթներ</a></li>
+                <li><a href="#about">Մեր մասին</a></li>
+            </ul>
+            <a href="#pricing" class="nav-cta">Գրանցվել</a>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="abstract-shape shape-1"></div>
+        <div class="abstract-shape shape-2"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">E-commerce կրթություն</div>
+                <h1>Դարձիր պահանջված E-commerce մասնագետ և ստեղծիր քո միջազգային կարիերան</h1>
+                <p class="hero-subtitle">Սովորիր ստեղծել և կառավարել օնլայն խանութներ, ձեռք բեր ժամանակակից թվային հմտություններ, աշխատիր իրական նախագծերի վրա և սովորիր գտնել աշխատանք միջազգային շուկայում։</p>
+                <div class="hero-ctas">
+                    <a href="#ecommerce" class="btn-primary">Դիտել ուսումնական ծրագիրը</a>
+                    <a href="#pricing" class="btn-secondary">Ընտրել ուսումնական փաթեթը</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-header">
+                        <div class="card-icon">S</div>
+                        <div class="card-title">Shopify Store</div>
+                    </div>
+                    <div class="card-content">
+                        Օնլայն խանութի կառուցվածք և անհատականացում
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Նախագիծ</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">100+</div>
+                            <div class="stat-label">Գործիք</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-card card-2">
+                    <div class="card-header">
+                        <div class="card-icon">U</div>
+                        <div class="card-title">Upwork Profile</div>
+                    </div>
+                    <div class="card-content">
+                        Միջազգային ֆրիլանս հարթակում աշխատանքի որոնում
+                    </div>
+                </div>
+
+                <div class="floating-card card-3">
+                    <div class="card-header">
+                        <div class="card-icon">AI</div>
+                        <div class="card-title">AI Tools</div>
+                    </div>
+                    <div class="card-content">
+                        Արհեստական բանականության գործիքներ աշխատանքային գործընթացներում
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Cards Section -->
+    <section class="nav-cards-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Success Academy-ն կրթական հարթակ է</h2>
+                <p>Այն մարդկանց համար, ովքեր ցանկանում են ձեռք բերել ժամանակակից մասնագիտական հմտություններ և պատրաստվել աշխատանքի տեղական ու միջազգային շուկաներում</p>
+            </div>
+
+            <div class="nav-cards-grid">
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">🛒</div>
+                    <h3>E-commerce մասնագիտություն</h3>
+                    <p>Էլեկտրոնային առևտրի ամբողջական ուսուցում՝ Shopify, HTML, CSS, Liquid և AI գործիքներ</p>
+                </div>
+
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">🌍</div>
+                    <h3>Միջազգային կարիերա և Upwork</h3>
+                    <p>Սովորիր ինչպես գտնել աշխատանք միջազգային շուկայում և ստեղծել պրոֆեսիոնալ պրոֆիլ</p>
+                </div>
+
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">📚</div>
+                    <h3>Կրթական հարթակներ</h3>
+                    <p>Հասանելիություն երեք կրթական միջավայրերի՝ Nexus AI, IT Talent և Success Academy հարթակ</p>
+                </div>
+
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">💼</div>
+                    <h3>Գործնական նախագծեր և պորտֆոլիո</h3>
+                    <p>Ստեղծիր երեք անհատական նախագիծ և կառուցիր մասնագիտական պորտֆոլիո</p>
+                </div>
+
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">👥</div>
+                    <h3>Մեր մասին</h3>
+                    <p>Ծանոթացիր մեր մոտեցմանը, դասավանդողին և ուսումնական սկզբունքներին</p>
+                </div>
+
+                <div class="nav-card reveal">
+                    <div class="nav-card-icon">💎</div>
+                    <h3>Ուսումնական փաթեթներ</h3>
+                    <p>Ընտրիր քո նպատակին համապատասխան ուսումնական ծրագիրը</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-commerce Section -->
+    <section class="ecommerce-section" id="ecommerce">
+        <div class="section-container">
+            <div class="ecommerce-grid reveal">
+                <div class="ecommerce-content">
+                    <h2>E-commerce մասնագետ․ մասնագիտություն, որը միավորում է տեխնոլոգիաները, բիզնեսը և թվային առևտուրը</h2>
+                    <p><strong>Ի՞նչ է E-commerce-ը։</strong> E-commerce-ը էլեկտրոնային առևտրի ոլորտն է՝ ապրանքների և ծառայությունների առցանց վաճառքի ու գնման ամբողջ գործընթացը։</p>
+                    <p>Այն ներառում է օնլայն խանութների ստեղծումը, դրանց տեխնիկական զարգացումը, ապրանքների կառավարումը, հաճախորդների փորձի բարելավումը և վաճառքի գործընթացների կազմակերպումը։</p>
+                    <p><strong>Ինչո՞ւ է այս մասնագիտությունը պահանջված։</strong> Բիզնեսներն ավելի ու ավելի հաճախ են իրենց գործունեությունը տեղափոխում առցանց միջավայր։ Նրանց անհրաժեշտ են մասնագետներ, որոնք կարող են ստեղծել, կառավարել և զարգացնել օնլայն խանութներ։</p>
+                </div>
+
+                <div class="ecommerce-visual">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dot"></div>
+                            <div class="browser-dot"></div>
+                            <div class="browser-dot"></div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="mock-product">
+                                <div class="mock-image"></div>
+                                <div class="mock-details">
+                                    <div class="mock-title">Premium Product</div>
+                                    <div class="mock-price">$149.00</div>
+                                </div>
+                            </div>
+                            <div class="mock-product">
+                                <div class="mock-image"></div>
+                                <div class="mock-details">
+                                    <div class="mock-title">Digital Solution</div>
+                                    <div class="mock-price">$89.00</div>
+                                </div>
+                            </div>
+                            <div class="mock-product">
+                                <div class="mock-image"></div>
+                                <div class="mock-details">
+                                    <div class="mock-title">Custom Design</div>
+                                    <div class="mock-price">$199.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-section reveal">
+                <div class="section-header">
+                    <h2>Ի՞նչ են սովորում ուսանողները</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🛍️</div>
+                        <h4>Shopify Development</h4>
+                        <p>Օնլայն խանութների ստեղծում և անհատականացում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h4>HTML և CSS</h4>
+                        <p>Կայքերի կառուցվածքի և դիզայնի մշակում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">⚡</div>
+                        <h4>Liquid</h4>
+                        <p>Shopify թեմաների և ֆունկցիոնալության անհատականացում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <h4>E-commerce Management</h4>
+                        <p>Օնլայն խանութների ամենօրյա կառավարում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">📦</div>
+                        <h4>Product Management</h4>
+                        <p>Ապրանքների, տարբերակների և հավաքածուների կառավարում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎯</div>
+                        <h4>Store Optimization</h4>
+                        <p>Կայքի կառուցվածքի և հաճախորդի փորձի բարելավում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🤖</div>
+                        <h4>Vibe Coding և AI</h4>
+                        <p>Արհեստական բանականության միջոցով կայքերի և թվային լուծումների ստեղծում</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🚀</div>
+                        <h4>AI Tools</h4>
+                        <p>Ժամանակակից AI գործիքների կիրառություն աշխատանքային գործընթացներում</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Section -->
+    <section class="career-section" id="career">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Սովորիր ոչ միայն մասնագիտություն, այլև ինչպես գտնել աշխատանք այդ մասնագիտությամբ</h2>
+            </div>
+
+            <div class="career-grid reveal">
+                <div class="career-visual">
+                    <div class="profile-mockup">
+                        <div class="profile-header">
+                            <div class="profile-avatar"></div>
+                            <div class="profile-info">
+                                <h3>Shopify Developer</h3>
+                                <p>E-commerce Specialist</p>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">100%</div>
+                                <div class="profile-stat-label">Success Rate</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">5★</div>
+                                <div class="profile-stat-label">Rating</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">Top</div>
+                                <div class="profile-stat-label">Rated</div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <strong>Skills:</strong> Shopify, HTML, CSS, Liquid, E-commerce Management, AI Tools
+                        </div>
+                    </div>
+                </div>
+
+                <div class="career-content">
+                    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Upwork-ը միջազգային ֆրիլանս հարթակ է</h3>
+                    <p style="color: var(--muted-olive); margin-bottom: 2rem; line-height: 1.8;">Ուսանողները սովորում են՝</p>
+                    
+                    <ul class="career-list">
+                        <li>Ինչպես ստեղծել պրոֆեսիոնալ Upwork պրոֆիլ</li>
+                        <li>Ինչպես գրել ճիշտ վերնագիր և մասնագիտական նկարագրություն</li>
+                        <li>Ինչպես ընտրել համապատասխան հմտությունները</li>
+                        <li>Ինչպես ստեղծել և ներկայացնել պորտֆոլիո</li>
+                        <li>Ինչպես գտնել համապատասխան աշխատանքային հայտարարություններ</li>
+                        <li>Ինչպես վերլուծել հաճախորդի պահանջները</li>
+                        <li>Ինչպես գրել անհատական Cover Letter և Proposal</li>
+                        <li>Ինչպես հաղորդակցվել հաճախորդների հետ</li>
+                        <li>Ինչպես ներկայացնել սեփական աշխատանքային փորձը</li>
+                        <li>Ինչպես կառուցել աշխատանքի որոնման ռազմավարություն</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Միայն մի՛ սովորիր։ Ստեղծիր աշխատանքներ, որոնք կարող ես ներկայացնել</h2>
+                <p>Success Academy-ի ուսումնական ծրագիրը կառուցված է գործնական աշխատանքի սկզբունքով։ Յուրաքանչյուր ուսանող աշխատում է անհատական նախագծերի վրա և դասընթացի ընթացքում ստեղծում երեք պորտֆոլիոային աշխատանք։</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <div class="project-image"></div>
+                    <div class="project-content">
+                        <div class="project-tag">Project 01</div>
+                        <h3>Online Store</h3>
+                        <p>Օնլայն խանութի կառուցվածքի և հիմնական ֆունկցիոնալության ստեղծում</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image"></div>
+                    <div class="project-content">
+                        <div class="project-tag">Project 02</div>
+                        <h3>Customization</h3>
+                        <p>Դիզայնի, ֆունկցիոնալության և անհատականացման հմտությունների կիրառում</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image"></div>
+                    <div class="project-content">
+                        <div class="project-tag">Project 03</div>
+                        <h3>Advanced Project</h3>
+                        <p>Ամբողջական նախագիծ՝ մասնագիտական պորտֆոլիոյում ներկայացնելու համար</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="platforms-section" id="platforms">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Քո ուսումը չի սահմանափակվում դասերով</h2>
+                <p>Success Academy-ի ուսանողները ստանում են հասանելիություն երեք կրթական միջավայրերի</p>
+            </div>
+
+            <div class="platforms-grid">
+                <div class="platform-card reveal">
+                    <div class="platform-icon">🤖</div>
+                    <h3>Nexus AI</h3>
+                    <p>Արհեստական բանականության գործիքների հարթակ՝ ավելի քան 100 AI գործիքներով</p>
+                    <ul class="platform-features">
+                        <li>Աշխատանքային գործընթացների արագացում</li>
+                        <li>Բովանդակության ստեղծում</li>
+                        <li>Գաղափարների մշակում</li>
+                        <li>Թվային նախագծերի իրականացում</li>
+                        <li>Արտադրողականության բարձրացում</li>
+                    </ul>
+                    <div class="platform-badge">Անվճար ուսանողների համար</div>
+                </div>
+
+                <div class="platform-card reveal">
+                    <div class="platform-icon">💻</div>
+                    <h3>IT Talent / Young IT</h3>
+                    <p>Լրացուցիչ տեխնոլոգիական կրթական հարթակ</p>
+                    <ul class="platform-features">
+                        <li>Լրացուցիչ կրթական հնարավորություններ</li>
+                        <li>Տեխնոլոգիական հմտությունների զարգացում</li>
+                        <li>Մասնագիտական ռեսուրսներ</li>
+                        <li>Համայնքային աջակցություն</li>
+                    </ul>
+                    <div class="platform-badge">Գործընկեր հարթակ</div>
+                </div>
+
+                <div class="platform-card reveal">
+                    <div class="platform-icon">📚</div>
+                    <h3>Success Academy Platform</h3>
+                    <p>Ակադեմիայի սեփական ուսումնական հարթակը</p>
+                    <ul class="platform-features">
+                        <li>Դասերի մանրամասն ուսումնական նյութեր</li>
+                        <li>Վիդեոդասեր</li>
+                        <li>Լրացուցիչ բացատրություններ</li>
+                        <li>Թեստեր՝ գիտելիքների ստուգման համար</li>
+                        <li>Տեխնիկական ուղեցույցներ</li>
+                        <li>Անցած դասերին վերադառնալու հնարավորություն</li>
+                    </ul>
+                    <div class="platform-badge">Սեփական հարթակ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="instructor-card reveal">
+                    <div class="instructor-avatar"></div>
+                    <h3>Մարիամ</h3>
+                    <p>E-commerce ոլորտի մասնագետ</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Միջազգային բրենդների և տարբեր շուկաների հետ աշխատելու գործնական փորձ</p>
+                </div>
+
+                <div class="about-content reveal">
+                    <h2>Success Academy — կրթություն, որը կապում է գիտելիքը իրական աշխատանքի հետ</h2>
+                    <p>Success Academy-ն ստեղծվել է այն մարդկանց համար, ովքեր ցանկանում են ձեռք բերել ժամանակակից մասնագիտական հմտություններ և պատրաստվել նոր կարիերայի։</p>
+                    <p>Մեր ուսուցման հիմքում գործնական փորձն է, անհատական զարգացումը և միջազգային աշխատանքի շուկային պատրաստվելը։</p>
+                    <p><strong>Մեր մոտեցումը</strong></p>
+                    <p>Մենք կարևորում ենք ոչ միայն տեսական գիտելիքը, այլև դրա գործնական կիրառումը։ Ուսանողները ծանոթանում են իրական բրենդների, օնլայն խանութների և E-commerce նախագծերի օրինակներին։</p>
+                    <p>Դասընթացի ընթացքում օգտագործվում են իրական աշխատանքային օրինակներ, մասնագիտական խնդիրներ և դրանց լուծումներ։ Ուսանողները սովորում են ոչ միայն դասագրքային նյութ, այլև այնպիսի գործընթացներ, որոնց հետ կարող են հանդիպել իրական աշխատանքում։</p>
+
+                    <div class="principles-grid">
+                        <div class="principle-card">
+                            <h4>Գործնական գիտելիք</h4>
+                        </div>
+                        <div class="principle-card">
+                            <h4>Անհատական զարգացում</h4>
+                        </div>
+                        <div class="principle-card">
+                            <h4>Իրական նախագծեր</h4>
+                        </div>
+                        <div class="principle-card">
+                            <h4>Միջազգային մտածողություն</h4>
+                        </div>
+                        <div class="principle-card">
+                            <h4>Ժամանակակից տեխնոլոգիաներ</h4>
+                        </div>
+                        <div class="principle-card">
+                            <h4>Աշխատանքի շուկային պատրաստվածություն</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Տարբեր նպատակներ։ Տարբեր ուսումնական ուղիներ</h2>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <h3>Իմ բիզնեսի համար</h3>
+                        <div class="pricing-price inter">59,000 <span>AMD</span></div>
+                        <p class="pricing-description">Նրանց համար, ովքեր ցանկանում են սեփական բիզնեսի համար ստեղծել օնլայն խանութ և ինքնուրույն կառավարել այն</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Shopify ուսումնական ծրագիր</li>
+                        <li>Օնլայն խանութի ստեղծում</li>
+                        <li>Վիդեոդասեր</li>
+                        <li>1 ամիս հետադարձ կապ</li>
+                    </ul>
+                    <button class="pricing-cta">Ընտրել փաթեթը</button>
+                </div>
+
+                <div class="pricing-card featured reveal">
+                    <div class="pricing-badge">Ամենատարածված</div>
+                    <div class="pricing-header">
+                        <h3>Նոր մասնագիտություն զրոյից</h3>
+                        <div class="pricing-price inter">79,000 <span>AMD</span></div>
+                        <p class="pricing-description">Նրանց համար, ովքեր ցանկանում են սովորել նոր մասնագիտություն և հասկանալ՝ ինչպես գտնել աշխատանք այդ ոլորտում</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Shopify Advanced ուսուցում</li>
+                        <li>E-commerce մասնագիտական հմտություններ</li>
+                        <li>HTML, CSS և Liquid</li>
+                        <li>Vibe Coding և AI գործիքներ</li>
+                        <li>Upwork պրոֆիլի ստեղծում</li>
+                        <li>Աշխատանքի որոնման ռազմավարություն</li>
+                        <li>Պորտֆոլիոյի պատրաստում</li>
+                        <li>Վիդեոդասեր և հետադարձ կապ</li>
+                    </ul>
+                    <button class="pricing-cta">Ընտրել փաթեթը</button>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <h3>Մասնագիտական ուղղության փոփոխություն</h3>
+                        <div class="pricing-price inter">69,000 <span>AMD</span></div>
+                        <p class="pricing-description">Նրանց համար, ովքեր արդեն ունեն IT հմտություններ և գիտեն աշխատել ֆրիլանս շուկայում, սակայն ցանկանում են մասնագիտանալ E-commerce ուղղությամբ</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Shopify և E-commerce հմտություններ</li>
+                        <li>Օնլայն խանութների ստեղծում և կառավարում</li>
+                        <li>Վիդեոդասեր</li>
+                        <li>2 ամիս հետադարձ կապ</li>
+                    </ul>
+                    <button class="pricing-cta">Ընտրել փաթեթը</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Լիցենզիա, հարկային արտոնություն և վճարում</h2>
+            </div>
+
+            <div class="trust-grid">
+                <div class="trust-card reveal">
+                    <div class="trust-icon">🎓</div>
+                    <h3>Կրթական լիցենզիա</h3>
+                    <p>Success Academy-ի կրթական ծրագիրը լիցենզավորված է ՀՀ կրթության, գիտության, մշակույթի և սպորտի նախարարության կողմից</p>
+                </div>
+
+                <div class="trust-card reveal">
+                    <div class="trust-icon">💰</div>
+                    <h3>Եկամտային հարկի վերադարձ</h3>
+                    <p>Ուսանողները կարող են դիմել ուսման վճարի դիմաց եկամտային հարկի վերադարձի համար՝ գործող օրենսդրությամբ սահմանված պայմաններով</p>
+                </div>
+
+                <div class="trust-card reveal">
+                    <div class="trust-icon">💳</div>
+                    <h3>Վճարման տարբերակ</h3>
+                    <p>Ուսման վճարը հնարավոր է կատարել նաև Rocket Line-ի միջոցով՝ համապատասխան պայմաններով</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2>Հաճախ տրվող հարցեր</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Պե՞տք է նախնական ծրագրավորման գիտելիք ունենալ</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Ծրագիրը նախատեսված է նաև նոր մասնագիտություն զրոյից սովորել ցանկացողների համար։ Կարևոր է ընտրել համապատասխան ուսումնական փաթեթը։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Ի՞նչ մասնագիտություն եմ ստանալու</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Դու սովորելու ես E-commerce մասնագիտություն՝ ներառյալ Shopify Development, E-commerce Management, HTML, CSS, Liquid և AI գործիքների կիրառում։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Shopify-ից բացի այլ հարթակների հետ կկարողանա՞մ աշխատել</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Ծրագիրը ներառում է E-commerce ոլորտի ավելի լայն գիտելիքներ, ինչպես նաև AI գործիքների միջոցով Shopify-ից դուրս կայքեր և թվային լուծումներ ստեղծելու մոտեցումներ։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Քանի՞ նախագիծ եմ ստեղծելու</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Ուսուցման ընթացքում նախատեսված է երեք անհատական գործնական նախագիծ՝ պորտֆոլիոյում ներկայացնելու համար։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Դասընթացը սովորեցնո՞ւմ է աշխատանք գտնել</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Այո։ Ամբողջական մասնագիտական փաթեթում ներառված է Upwork պրոֆիլի ստեղծման, աշխատանքի որոնման և հաճախորդներին առաջարկներ ներկայացնելու ուսուցում։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Արդյո՞ք երաշխավորվում է աշխատանքը</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Ոչ։ Դասընթացը տրամադրում է մասնագիտական գիտելիքներ և աշխատանքի որոնման հմտություններ, սակայն աշխատանքի ընդունումը կախված է նաև անհատական կարողություններից և շուկայական պայմաններից։
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Ինչպե՞ս կարող եմ վճարել</span>
+                        <div class="faq-icon">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Վճարումը հնարավոր է կատարել հասանելի վճարման տարբերակներով, ներառյալ Rocket Line-ը՝ համապատասխան պայմաններով։
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <h2 class="reveal">Պատրա՞ստ ես սկսել քո նոր մասնագիտական ճանապարհը</h2>
+            <p class="reveal">Ընտրիր քո նպատակին համապատասխան ուսումնական փաթեթը, ձեռք բեր ժամանակակից մասնագիտական հմտություններ և ստեղծիր նոր հնարավորություններ քեզ համար</p>
+            <div class="cta-buttons reveal">
+                <a href="#" class="btn-cta-primary">Գրանցվել դասընթացին</a>
+                <a href="#" class="btn-cta-secondary">Կապ հաստատել Instagram-ում</a>
+                <a href="#" class="btn-cta-secondary">Ստանալ ուսումնական ծրագրի մանրամասները</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Success Academy</h3>
+                    <p>Գիտելիք, հմտություններ և նոր հնարավորություններ</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Կայք</h4>
+                    <ul>
+                        <li><a href="#home">Գլխավոր</a></li>
+                        <li><a href="#ecommerce">Մասնագիտություն</a></li>
+                        <li><a href="#career">Միջազգային կարիերա</a></li>
+                        <li><a href="#projects">Գործնական նախագծեր</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Կրթություն</h4>
+                    <ul>
+                        <li><a href="#platforms">Կրթական հարթակներ</a></li>
+                        <li><a href="#about">Մեր մասին</a></li>
+                        <li><a href="#pricing">Ուսումնական փաթեթներ</a></li>
+                        <li><a href="#faq">ՀՏՀ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Կապ</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Գրանցվել</a></li>
+                        <li><a href="#">Կապ հաստատել</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Success Academy. Բոլոր իրավունքները պաշտպանված են</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle (placeholder)
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.addEventListener('click', () => {
+            // Add mobile menu functionality here
+            console.log('Mobile menu toggled');
+        });
+    </script>
+</body>
+</html>
